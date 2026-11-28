@@ -1,0 +1,17 @@
+# HTTPS (Let's Encrypt) — faqat 443-port ishlatiladi, 80-port boshqa loyihada band.
+# Domen bo'lmaguncha sslip.io nomi ishlatiladi: 173-212-254-95.sslip.io -> 173.212.254.95
+# Domen olinganda shu yerdagi nomni almashtiring va ./deploy/https.sh ni qayta ishga tushiring.
+{
+	http_port 8091
+	auto_https disable_redirects
+}
+
+{$SITE_HOST:173-212-254-95.sslip.io} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	encode zstd gzip
+	reverse_proxy sayyoh-web:3000
+}

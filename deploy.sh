@@ -17,6 +17,8 @@ docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" --restart unless-stopped \
   --env-file .env -p "${PORT_HOST}:3000" \
   -v sayyoh-data:/app/data "$IMAGE"
+# HTTPS proksi (deploy/https.sh) bilan bir tarmoqda bo'lishi uchun
+docker network inspect sayyoh-net >/dev/null 2>&1 && docker network connect sayyoh-net "$NAME" 2>/dev/null || true
 
 echo "▶ Tekshirilmoqda..."
 for i in $(seq 1 30); do

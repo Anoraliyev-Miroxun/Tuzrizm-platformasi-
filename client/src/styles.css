@@ -481,3 +481,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 901px) { .near-btn { display: none; } }
 .route-chip { margin-left: auto; font-size: 12px; font-weight: 800; color: #2563eb; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, #2563eb 10%, var(--surface)); text-decoration: none !important; white-space: nowrap; }
 .route-chip:hover { background: #2563eb; color: #fff; }
+@media (max-width: 900px) { .near-fab { top: auto; bottom: 78px; } }
+@media (max-width: 900px) { .legend { bottom: 134px; } }
