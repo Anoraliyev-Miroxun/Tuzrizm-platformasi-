@@ -1,17 +1,18 @@
-# ---- build ----
+# ---- build: bog'liqliklar + frontend ----
 FROM node:20-bookworm-slim AS build
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY client ./client
-RUN npx vite build --config client/vite.config.js
+RUN npx vite build --config client/vite.config.js && npm prune --omit=dev
 
 # ---- run ----
 FROM node:20-bookworm-slim
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/app/data
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+COPY --from=build /app/node_modules ./node_modules
 COPY server ./server
 COPY client/src/lib ./client/src/lib
 COPY --from=build /app/client/dist ./client/dist
