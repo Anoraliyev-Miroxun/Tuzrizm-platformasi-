@@ -1,0 +1,1189 @@
+[
+ {
+  "slug": "registon",
+  "cat": "heritage",
+  "city": "samarqand",
+  "wiki": "Registan",
+  "name": {
+   "uz": "Registon maydoni",
+   "ru": "Площадь Регистан",
+   "en": "Registan Square"
+  },
+  "aliases": "registan registon регистан",
+  "desc": {
+   "uz": "Samarqandning yuragi — Ulug'bek, Sherdor va Tillakori madrasalaridan iborat XV–XVII asrlar me'moriy ansambli. Kechqurun yoritilgan maydon ayniqsa go'zal.",
+   "en": "The heart of Samarkand: a 15th–17th century ensemble of the Ulugh Beg, Sher-Dor and Tilya-Kori madrasahs, spectacular when lit up at night."
+  },
+  "hours": "1-7 08:00-20:00",
+  "price": {
+   "uz": "Xorijliklar uchun ~65 000 so'm, O'zbekiston fuqarolari uchun arzonroq",
+   "en": "~65,000 UZS for foreigners, reduced for citizens",
+   "from": 65000
+  },
+  "services": [
+   "guide",
+   "audio_guide",
+   "souvenir",
+   "wc",
+   "photo",
+   "card"
+  ],
+  "tags": "unesco ipak yo'li"
+ },
+ {
+  "slug": "gori-amir",
+  "cat": "heritage",
+  "city": "samarqand",
+  "wiki": "Gur-e-Amir",
+  "name": {
+   "uz": "Go'ri Amir maqbarasi",
+   "ru": "Мавзолей Гур-Эмир",
+   "en": "Gur-e-Amir Mausoleum"
+  },
+  "aliases": "gur emir amir temur maqbarasi",
+  "desc": {
+   "uz": "Amir Temur va temuriylar sulolasi vakillari dafn etilgan maqbara. Moviy gumbazi va oltin bilan bezatilgan ichki zali bilan mashhur.",
+   "en": "Mausoleum of Amir Timur and his descendants, famous for its ribbed azure dome and gilded interior."
+  },
+  "hours": "1-7 08:00-20:00",
+  "price": {
+   "uz": "~50 000 so'm (xorijliklar)",
+   "en": "~50,000 UZS (foreigners)",
+   "from": 50000
+  },
+  "services": [
+   "guide",
+   "audio_guide",
+   "souvenir",
+   "photo"
+  ],
+  "tags": "unesco temuriylar"
+ },
+ {
+  "slug": "shohi-zinda",
+  "cat": "heritage",
+  "city": "samarqand",
+  "wiki": "Shah-i-Zinda",
+  "name": {
+   "uz": "Shohi Zinda majmuasi",
+   "ru": "Ансамбль Шахи-Зинда",
+   "en": "Shah-i-Zinda Necropolis"
+  },
+  "aliases": "shahi zinda shohizinda",
+  "desc": {
+   "uz": "XI–XIX asrlarga oid maqbaralar ko'chasi. O'zbekistondagi eng nafis koshinkori bezaklar shu yerda.",
+   "en": "An avenue of mausoleums from the 11th–19th centuries with some of the finest tilework in Central Asia."
+  },
+  "hours": "1-7 07:00-19:00",
+  "price": {
+   "uz": "~40 000 so'm (xorijliklar)",
+   "en": "~40,000 UZS (foreigners)",
+   "from": 40000
+  },
+  "services": [
+   "guide",
+   "souvenir",
+   "photo",
+   "wc"
+  ],
+  "tags": "unesco ziyorat"
+ },
+ {
+  "slug": "bibixonim",
+  "cat": "heritage",
+  "city": "samarqand",
+  "wiki": "Bibi-Khanym Mosque",
+  "name": {
+   "uz": "Bibixonim masjidi",
+   "ru": "Мечеть Биби-Ханым",
+   "en": "Bibi-Khanym Mosque"
+  },
+  "aliases": "bibi xonim bibi khanym",
+  "desc": {
+   "uz": "Amir Temur buyrug'i bilan qurilgan, o'z davrining eng ulkan masjidlaridan biri. Siyob bozori yonida joylashgan.",
+   "en": "Built by order of Amir Timur, once one of the largest mosques of the Islamic world; next to Siyob Bazaar."
+  },
+  "hours": "1-7 08:00-19:00",
+  "price": {
+   "uz": "~40 000 so'm (xorijliklar)",
+   "en": "~40,000 UZS (foreigners)",
+   "from": 40000
+  },
+  "services": [
+   "guide",
+   "photo",
+   "souvenir"
+  ],
+  "tags": "unesco"
+ },
+ {
+  "slug": "ulugbek-rasadxonasi",
+  "cat": "museum",
+  "city": "samarqand",
+  "wiki": "Ulugh Beg Observatory",
+  "name": {
+   "uz": "Ulug'bek rasadxonasi",
+   "ru": "Обсерватория Улугбека",
+   "en": "Ulugh Beg Observatory"
+  },
+  "aliases": "ulugbek observatoriya",
+  "desc": {
+   "uz": "XV asrda Mirzo Ulug'bek qurdirgan rasadxona qoldiqlari va muzey. Ulkan sekstantning yer osti qismi saqlangan.",
+   "en": "Remains of Ulugh Beg's 15th-century observatory with its giant underground sextant, plus a small museum."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "~40 000 so'm (xorijliklar)",
+   "en": "~40,000 UZS (foreigners)",
+   "from": 40000
+  },
+  "services": [
+   "guide",
+   "photo",
+   "wc",
+   "parking"
+  ],
+  "tags": "ilm-fan astronomiya"
+ },
+ {
+  "slug": "siyob-bozori",
+  "cat": "attraction",
+  "city": "samarqand",
+  "wiki": "Siyob Bazaar",
+  "name": {
+   "uz": "Siyob bozori",
+   "ru": "Сиабский базар",
+   "en": "Siyob Bazaar"
+  },
+  "aliases": "siab bazaar siyob",
+  "desc": {
+   "uz": "Samarqandning eng katta dehqon bozori: mashhur Samarqand noni, quruq mevalar va shirinliklar.",
+   "en": "Samarkand's main bazaar — famous Samarkand bread, dried fruit, nuts and sweets."
+  },
+  "hours": "1-7 06:00-19:00",
+  "price": {
+   "uz": "Kirish bepul",
+   "en": "Free entry",
+   "from": 0
+  },
+  "services": [
+   "card",
+   "atm",
+   "parking"
+  ],
+  "tags": "bozor non"
+ },
+ {
+  "slug": "boqiy-shahar",
+  "cat": "entertainment",
+  "city": "samarqand",
+  "wiki": "Silk Road Samarkand",
+  "name": {
+   "uz": "Silk Road Samarkand (Boqiy shahar)",
+   "ru": "Silk Road Samarkand (Вечный город)",
+   "en": "Silk Road Samarkand (Eternal City)"
+  },
+  "aliases": "boqiy shahar eternal city silk road",
+  "desc": {
+   "uz": "Mehmonxonalar, kongress-markaz va qadimiy shahar uslubidagi 'Boqiy shahar' turistik majmuasi. Kechki shou va hunarmandlar ko'chasi bor.",
+   "en": "Tourist complex with hotels, a congress hall and the 'Eternal City' old-town quarter with crafts and evening shows."
+  },
+  "hours": "1-7 10:00-23:00",
+  "price": {
+   "uz": "Majmua hududiga kirish odatda bepul, shoular alohida",
+   "en": "Usually free to enter; shows priced separately",
+   "from": 0
+  },
+  "services": [
+   "parking",
+   "wifi",
+   "cafe",
+   "wc",
+   "kids",
+   "card",
+   "souvenir"
+  ],
+  "tags": "shou kechki",
+  "ll": [
+   39.6366,
+   66.9872
+  ]
+ },
+ {
+  "slug": "ark-qalasi",
+  "cat": "heritage",
+  "city": "buxoro",
+  "wiki": "Ark of Bukhara",
+  "name": {
+   "uz": "Buxoro Ark qal'asi",
+   "ru": "Крепость Арк",
+   "en": "Ark of Bukhara"
+  },
+  "aliases": "ark fortress",
+  "desc": {
+   "uz": "Buxoro amirlarining qadimiy qarorgohi. Ichida bir nechta muzey ekspozitsiyalari bor.",
+   "en": "Ancient citadel and residence of the Emirs of Bukhara, today home to several museum exhibitions."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "~50 000 so'm (xorijliklar)",
+   "en": "~50,000 UZS (foreigners)",
+   "from": 50000
+  },
+  "services": [
+   "guide",
+   "souvenir",
+   "photo",
+   "wc"
+  ],
+  "tags": "unesco qal'a"
+ },
+ {
+  "slug": "poi-kalon",
+  "cat": "heritage",
+  "city": "buxoro",
+  "wiki": "Po-i-Kalyan",
+  "name": {
+   "uz": "Poi Kalon majmuasi va Minorai Kalon",
+   "ru": "Пои-Калян и минарет Калян",
+   "en": "Po-i-Kalyan & Kalyan Minaret"
+  },
+  "aliases": "kalon minor kalyan minaret",
+  "desc": {
+   "uz": "Buxoroning ramzi — 1127-yilda qurilgan 46 metrlik Kalon minorasi, Kalon masjidi va Mir Arab madrasasi.",
+   "en": "Bukhara's symbol: the 46 m Kalyan Minaret (1127), the Kalyan Mosque and the Mir-i-Arab Madrasah."
+  },
+  "hours": "1-7 08:00-20:00",
+  "price": {
+   "uz": "Maydon bepul, masjidga ~20 000 so'm",
+   "en": "Square free, mosque ~20,000 UZS",
+   "from": 0
+  },
+  "services": [
+   "guide",
+   "souvenir",
+   "photo"
+  ],
+  "tags": "unesco minora"
+ },
+ {
+  "slug": "labi-hovuz",
+  "cat": "attraction",
+  "city": "buxoro",
+  "wiki": "Lyab-i Hauz",
+  "name": {
+   "uz": "Labi Hovuz",
+   "ru": "Ляби-Хауз",
+   "en": "Lyab-i Hauz"
+  },
+  "aliases": "labi xovuz lyabi hauz",
+  "desc": {
+   "uz": "Qadimiy hovuz atrofidagi maydon: madrasalar, choyxonalar va Xo'ja Nasriddin haykali. Kechki sayr uchun eng yaxshi joy.",
+   "en": "Square around a historic pool with madrasahs, teahouses and the Nasreddin Hodja statue — perfect for evening walks."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Bepul",
+   "en": "Free",
+   "from": 0
+  },
+  "services": [
+   "cafe",
+   "souvenir",
+   "photo",
+   "wc"
+  ],
+  "tags": "choyxona kechki"
+ },
+ {
+  "slug": "somoniylar-maqbarasi",
+  "cat": "heritage",
+  "city": "buxoro",
+  "wiki": "Samanid Mausoleum",
+  "name": {
+   "uz": "Ismoil Somoniy maqbarasi",
+   "ru": "Мавзолей Саманидов",
+   "en": "Samanid Mausoleum"
+  },
+  "aliases": "samanid somoniy",
+  "desc": {
+   "uz": "IX–X asrlarga oid, Markaziy Osiyodagi eng qadimgi pishiq g'ishtli inshootlardan biri. Somoniylar bog'ida joylashgan.",
+   "en": "One of the oldest surviving fired-brick monuments in Central Asia (9th–10th c.), set in Samanid Park."
+  },
+  "hours": "1-7 08:00-19:00",
+  "price": {
+   "uz": "~20 000 so'm",
+   "en": "~20,000 UZS",
+   "from": 20000
+  },
+  "services": [
+   "photo",
+   "parking"
+  ],
+  "tags": "unesco"
+ },
+ {
+  "slug": "chor-minor",
+  "cat": "heritage",
+  "city": "buxoro",
+  "wiki": "Chor Minor",
+  "name": {
+   "uz": "Chor Minor",
+   "ru": "Чор-Минор",
+   "en": "Chor Minor"
+  },
+  "aliases": "chorminor char minar",
+  "desc": {
+   "uz": "To'rt minorali o'ziga xos darvozaxona (1807). Tor ko'chalar ichida yashiringan.",
+   "en": "Charming four-towered gatehouse (1807) hidden among Bukhara's narrow lanes."
+  },
+  "hours": "1-7 09:00-19:00",
+  "price": {
+   "uz": "Tashqaridan bepul, tomga chiqish ~10 000 so'm",
+   "en": "Free outside, rooftop ~10,000 UZS",
+   "from": 0
+  },
+  "services": [
+   "souvenir",
+   "photo"
+  ],
+  "tags": "",
+  "ll": [
+   39.7756,
+   64.4253
+  ]
+ },
+ {
+  "slug": "sitorai-mohi-xosa",
+  "cat": "museum",
+  "city": "buxoro",
+  "wiki": "Sitorai Mokhi-Khosa",
+  "name": {
+   "uz": "Sitorai Mohi Xosa saroyi",
+   "ru": "Дворец Ситораи Мохи-Хоса",
+   "en": "Sitorai Mokhi-Khosa Palace"
+  },
+  "aliases": "sitorai mohi xosa amir saroyi",
+  "desc": {
+   "uz": "Buxoroning so'nggi amiri yozgi saroyi — Sharq va Yevropa uslublari aralashmasi, amaliy san'at muzeyi.",
+   "en": "Summer palace of the last Emir of Bukhara, blending Eastern and European styles; now a decorative arts museum."
+  },
+  "hours": "1-7 09:00-17:00",
+  "price": {
+   "uz": "~40 000 so'm (xorijliklar)",
+   "en": "~40,000 UZS (foreigners)",
+   "from": 40000
+  },
+  "services": [
+   "guide",
+   "parking",
+   "photo",
+   "wc"
+  ],
+  "tags": "saroy"
+ },
+ {
+  "slug": "ichan-qala",
+  "cat": "heritage",
+  "city": "xiva",
+  "wiki": "Itchan Kala",
+  "name": {
+   "uz": "Ichan Qal'a",
+   "ru": "Ичан-Кала",
+   "en": "Itchan Kala"
+  },
+  "aliases": "ichon qala itchan kala khiva",
+  "desc": {
+   "uz": "Xivaning devor bilan o'ralgan ichki shahri — ochiq osmon ostidagi muzey-shahar, 50 dan ortiq tarixiy obida.",
+   "en": "The walled inner town of Khiva — an open-air museum city with over 50 historic monuments."
+  },
+  "hours": "1-7 08:00-19:00",
+  "price": {
+   "uz": "Yagona chipta ~150 000 so'm (xorijliklar)",
+   "en": "Combined ticket ~150,000 UZS (foreigners)",
+   "from": 150000
+  },
+  "services": [
+   "guide",
+   "audio_guide",
+   "souvenir",
+   "photo",
+   "wc",
+   "card",
+   "cafe"
+  ],
+  "tags": "unesco"
+ },
+ {
+  "slug": "kalta-minor",
+  "cat": "heritage",
+  "city": "xiva",
+  "wiki": "Kalta Minor",
+  "name": {
+   "uz": "Kalta Minor",
+   "ru": "Кальта-Минар",
+   "en": "Kalta Minor Minaret"
+  },
+  "aliases": "kalta minar",
+  "desc": {
+   "uz": "Bitkazilmay qolgan, to'liq moviy-yashil koshinlar bilan qoplangan minora — Xivaning eng mashhur ramzi.",
+   "en": "An unfinished minaret entirely covered in blue-green tiles — Khiva's most iconic sight."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Ichan Qal'a chiptasiga kiritilgan",
+   "en": "Included in Itchan Kala ticket",
+   "from": 0
+  },
+  "services": [
+   "photo"
+  ],
+  "tags": "unesco"
+ },
+ {
+  "slug": "islom-xoja",
+  "cat": "heritage",
+  "city": "xiva",
+  "wiki": "Islam Khodja Minaret",
+  "name": {
+   "uz": "Islom Xo'ja minorasi",
+   "ru": "Минарет Ислам-Ходжа",
+   "en": "Islam Khoja Minaret"
+  },
+  "aliases": "islam khoja",
+  "desc": {
+   "uz": "Xivaning eng baland minorasi (57 m). Tepasidan butun Ichan Qal'a ko'rinadi.",
+   "en": "Khiva's tallest minaret (57 m) with panoramic views over Itchan Kala."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "Minoraga chiqish ~30 000 so'm",
+   "en": "Climb ~30,000 UZS",
+   "from": 30000
+  },
+  "services": [
+   "photo"
+  ],
+  "tags": "panorama",
+  "ll": [
+   41.3772,
+   60.3606
+  ]
+ },
+ {
+  "slug": "oqsaroy",
+  "cat": "heritage",
+  "city": "shahrisabz",
+  "wiki": "Ak-Saray Palace",
+  "name": {
+   "uz": "Oqsaroy",
+   "ru": "Дворец Аксарай",
+   "en": "Ak-Saray Palace"
+  },
+  "aliases": "aksaray oq saroy",
+  "desc": {
+   "uz": "Amir Temurning ona shahridagi yozgi saroyi qoldiqlari. Ulkan peshtoq va Temur haykali.",
+   "en": "Ruins of Amir Timur's summer palace in his hometown, with a giant portal and Timur statue."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "~30 000 so'm",
+   "en": "~30,000 UZS",
+   "from": 30000
+  },
+  "services": [
+   "photo",
+   "parking",
+   "souvenir"
+  ],
+  "tags": "unesco temuriylar",
+  "ll": [
+   39.0617,
+   66.8306
+  ]
+ },
+ {
+  "slug": "amir-temur-xiyoboni",
+  "cat": "park",
+  "city": "toshkent",
+  "wiki": "Amir Timur Square",
+  "name": {
+   "uz": "Amir Temur xiyoboni",
+   "ru": "Сквер Амира Темура",
+   "en": "Amir Timur Square"
+  },
+  "aliases": "temur skveri amir temur hiyoboni",
+  "desc": {
+   "uz": "Toshkent markazidagi asosiy xiyobon: Amir Temur haykali, soat minorasi va Broadway (Sayilgoh) ko'chasi yaqinida.",
+   "en": "Tashkent's central square with the Amir Timur equestrian statue, the Chimes clock and the Broadway pedestrian street nearby."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Bepul",
+   "en": "Free",
+   "from": 0
+  },
+  "services": [
+   "photo",
+   "kids",
+   "cafe"
+  ],
+  "tags": "markaz sayr"
+ },
+ {
+  "slug": "temuriylar-muzeyi",
+  "cat": "museum",
+  "city": "toshkent",
+  "wiki": "Amir Timur Museum",
+  "name": {
+   "uz": "Temuriylar tarixi davlat muzeyi",
+   "ru": "Государственный музей истории Темуридов",
+   "en": "Amir Timur Museum"
+  },
+  "aliases": "temur muzeyi timurid museum",
+  "desc": {
+   "uz": "Ko'k gumbazli bino ichida temuriylar davri tarixi, qo'lyozmalar va zargarlik buyumlari.",
+   "en": "Blue-domed museum dedicated to the Timurid era: manuscripts, jewellery and history of the dynasty."
+  },
+  "hours": "2-7 10:00-17:00",
+  "price": {
+   "uz": "~25 000 so'm (xorijliklar)",
+   "en": "~25,000 UZS (foreigners)",
+   "from": 25000
+  },
+  "services": [
+   "guide",
+   "audio_guide",
+   "wc",
+   "cloakroom",
+   "souvenir"
+  ],
+  "tags": "tarix"
+ },
+ {
+  "slug": "tarix-muzeyi",
+  "cat": "museum",
+  "city": "toshkent",
+  "wiki": "State Museum of History of Uzbekistan",
+  "name": {
+   "uz": "O'zbekiston tarixi davlat muzeyi",
+   "ru": "Государственный музей истории Узбекистана",
+   "en": "State Museum of History of Uzbekistan"
+  },
+  "aliases": "tarix muzeyi history museum",
+  "desc": {
+   "uz": "Qadimgi davrdan bugungacha O'zbekiston tarixi — arxeologik topilmalar va buddaviy yodgorliklar.",
+   "en": "Uzbekistan's history from antiquity to today, including archaeological finds and Buddhist artefacts."
+  },
+  "hours": "2-7 10:00-17:00",
+  "price": {
+   "uz": "~25 000 so'm (xorijliklar)",
+   "en": "~25,000 UZS (foreigners)",
+   "from": 25000
+  },
+  "services": [
+   "guide",
+   "wc",
+   "cloakroom"
+  ],
+  "tags": "tarix arxeologiya"
+ },
+ {
+  "slug": "amaliy-sanat-muzeyi",
+  "cat": "museum",
+  "city": "toshkent",
+  "wiki": "State Museum of Applied Arts of Uzbekistan",
+  "name": {
+   "uz": "Amaliy san'at muzeyi",
+   "ru": "Музей прикладного искусства",
+   "en": "Museum of Applied Arts"
+  },
+  "aliases": "applied arts museum polovtsov",
+  "desc": {
+   "uz": "Rus diplomati Polovtsevning naqshinkor uyida joylashgan: suzana, kulolchilik, kashtachilik namunalari.",
+   "en": "Housed in diplomat Polovtsev's beautifully carved mansion: suzani, ceramics and embroidery."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "~25 000 so'm (xorijliklar)",
+   "en": "~25,000 UZS (foreigners)",
+   "from": 25000
+  },
+  "services": [
+   "guide",
+   "souvenir",
+   "photo"
+  ],
+  "tags": "hunarmandchilik"
+ },
+ {
+  "slug": "hazrati-imom",
+  "cat": "heritage",
+  "city": "toshkent",
+  "wiki": "Hazrati Imam Complex",
+  "name": {
+   "uz": "Hazrati Imom majmuasi",
+   "ru": "Комплекс Хазрати Имам",
+   "en": "Hazrati Imam Complex"
+  },
+  "aliases": "hast imam xazrati imom",
+  "desc": {
+   "uz": "Toshkentning diniy markazi. Muyi Muborak kutubxonasida Usmon Mus'hafi — dunyodagi eng qadimgi Qur'on nusxalaridan biri saqlanadi.",
+   "en": "Tashkent's religious centre; its library keeps the Uthman Quran, one of the oldest Qurans in the world."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "Hudud bepul, kutubxona-muzey pullik",
+   "en": "Grounds free, library museum paid",
+   "from": 0
+  },
+  "services": [
+   "guide",
+   "prayer",
+   "parking",
+   "souvenir"
+  ],
+  "tags": "ziyorat qur'on"
+ },
+ {
+  "slug": "chorsu-bozori",
+  "cat": "attraction",
+  "city": "toshkent",
+  "wiki": "Chorsu Bazaar",
+  "name": {
+   "uz": "Chorsu bozori",
+   "ru": "Базар Чорсу",
+   "en": "Chorsu Bazaar"
+  },
+  "aliases": "chorsu bazar",
+  "desc": {
+   "uz": "Ulkan ko'k gumbaz ostidagi mashhur bozor: ziravorlar, quruq mevalar, non va milliy taomlar.",
+   "en": "Famous bazaar under a huge blue dome: spices, dried fruit, bread and local food."
+  },
+  "hours": "1-7 05:00-19:00",
+  "price": {
+   "uz": "Kirish bepul",
+   "en": "Free entry",
+   "from": 0
+  },
+  "services": [
+   "atm",
+   "card",
+   "parking",
+   "cafe"
+  ],
+  "tags": "bozor"
+ },
+ {
+  "slug": "kokaldosh-madrasasi",
+  "cat": "heritage",
+  "city": "toshkent",
+  "wiki": "Kukeldash Madrasah (Tashkent)",
+  "name": {
+   "uz": "Ko'kaldosh madrasasi",
+   "ru": "Медресе Кукельдаш",
+   "en": "Kukeldash Madrasah"
+  },
+  "aliases": "kukeldash kokaldosh",
+  "desc": {
+   "uz": "XVI asrga oid Toshkentdagi eng yirik madrasalardan biri, Chorsu bozori yonida.",
+   "en": "One of Tashkent's largest 16th-century madrasahs, right by Chorsu Bazaar."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "Bepul / xayriya",
+   "en": "Free / donation",
+   "from": 0
+  },
+  "services": [
+   "photo",
+   "prayer"
+  ],
+  "tags": ""
+ },
+ {
+  "slug": "minor-masjidi",
+  "cat": "heritage",
+  "city": "toshkent",
+  "wiki": "Minor Mosque",
+  "name": {
+   "uz": "Minor masjidi",
+   "ru": "Мечеть Минор",
+   "en": "Minor Mosque"
+  },
+  "aliases": "oq masjid white mosque",
+  "desc": {
+   "uz": "Anhor bo'yidagi oppoq marmar masjid (2014). Kechqurun yoritilganda ayniqsa chiroyli.",
+   "en": "White marble mosque (2014) on the Ankhor canal, especially beautiful when lit at night."
+  },
+  "hours": "1-7 05:00-22:00",
+  "price": {
+   "uz": "Bepul",
+   "en": "Free",
+   "from": 0
+  },
+  "services": [
+   "prayer",
+   "parking",
+   "photo"
+  ],
+  "tags": "",
+  "ll": [
+   41.3383,
+   69.2717
+  ]
+ },
+ {
+  "slug": "navoiy-teatri",
+  "cat": "theater",
+  "city": "toshkent",
+  "wiki": "Alisher Navoi Opera and Ballet Theatre",
+  "name": {
+   "uz": "Alisher Navoiy nomidagi opera va balet teatri",
+   "ru": "Театр оперы и балета им. Навои",
+   "en": "Alisher Navoi Opera and Ballet Theatre"
+  },
+  "aliases": "bolshoy teatr navoi opera balet",
+  "desc": {
+   "uz": "1947-yilda ochilgan Davlat akademik Katta teatri. Har bir zali turli viloyat ustalari tomonidan bezatilgan.",
+   "en": "The State Academic Bolshoi Theatre (1947), each hall decorated by masters from a different region."
+  },
+  "hours": "1-7 10:00-19:00",
+  "price": {
+   "uz": "Chiptalar ~50 000 – 300 000 so'm (spektaklga qarab)",
+   "en": "Tickets ~50,000–300,000 UZS depending on show",
+   "from": 50000
+  },
+  "services": [
+   "cloakroom",
+   "wc",
+   "card",
+   "cafe",
+   "wheelchair"
+  ],
+  "tags": "opera balet",
+  "ll": [
+   41.3133,
+   69.2723
+  ]
+ },
+ {
+  "slug": "ilhom-teatri",
+  "cat": "theater",
+  "city": "toshkent",
+  "wiki": "Ilkhom Theatre",
+  "name": {
+   "uz": "Ilhom teatri",
+   "ru": "Театр Ильхом",
+   "en": "Ilkhom Theatre"
+  },
+  "aliases": "ilkhom ilxom",
+  "desc": {
+   "uz": "Markaziy Osiyodagi birinchi mustaqil teatr (1976). Zamonaviy va eksperimental spektakllar.",
+   "en": "Central Asia's first independent theatre (1976), known for contemporary and experimental plays."
+  },
+  "hours": "2-7 12:00-21:00",
+  "price": {
+   "uz": "Chiptalar ~60 000 so'mdan",
+   "en": "Tickets from ~60,000 UZS",
+   "from": 60000
+  },
+  "services": [
+   "cloakroom",
+   "cafe",
+   "card"
+  ],
+  "tags": "zamonaviy"
+ },
+ {
+  "slug": "teleminora",
+  "cat": "attraction",
+  "city": "toshkent",
+  "wiki": "Tashkent Television Tower",
+  "name": {
+   "uz": "Toshkent teleminorasi",
+   "ru": "Ташкентская телебашня",
+   "en": "Tashkent TV Tower"
+  },
+  "aliases": "teleminora tv tower telebashnya",
+  "desc": {
+   "uz": "Markaziy Osiyodagi eng baland inshoot (375 m). Kuzatuv maydonchasi va aylanuvchi restoran bor.",
+   "en": "Central Asia's tallest structure (375 m) with an observation deck and revolving restaurant."
+  },
+  "hours": "1-7 10:00-21:00",
+  "price": {
+   "uz": "Kuzatuv maydonchasi ~100 000 so'm (xorijliklar), pasport kerak",
+   "en": "Observation deck ~100,000 UZS (foreigners), passport required",
+   "from": 100000
+  },
+  "services": [
+   "cafe",
+   "parking",
+   "photo",
+   "card"
+  ],
+  "tags": "panorama"
+ },
+ {
+  "slug": "toshkent-metrosi",
+  "cat": "attraction",
+  "city": "toshkent",
+  "wiki": "Kosmonavtlar (Tashkent Metro)",
+  "name": {
+   "uz": "Toshkent metrosi — Kosmonavtlar bekati",
+   "ru": "Ташкентское метро — ст. Космонавтлар",
+   "en": "Tashkent Metro — Kosmonavtlar station"
+  },
+  "aliases": "metro kosmonavtlar",
+  "desc": {
+   "uz": "Har bir bekati o'ziga xos san'at asari. Kosmonavtlar bekati kosmos mavzusidagi bezaklari bilan mashhur.",
+   "en": "Every station is a work of art; Kosmonavtlar is famous for its space-themed decor."
+  },
+  "hours": "1-7 05:00-24:00",
+  "price": {
+   "uz": "Yo'l haqi ~2 000 so'm (QR/karta)",
+   "en": "Fare ~2,000 UZS (QR/card)",
+   "from": 2000
+  },
+  "services": [
+   "card",
+   "photo"
+  ],
+  "tags": "transport san'at"
+ },
+ {
+  "slug": "tashkent-city-park",
+  "cat": "park",
+  "city": "toshkent",
+  "geo": "Tashkent City Park",
+  "name": {
+   "uz": "Tashkent City bog'i",
+   "ru": "Парк Tashkent City",
+   "en": "Tashkent City Park"
+  },
+  "aliases": "tashkent city park toshkent siti",
+  "desc": {
+   "uz": "Zamonaviy Tashkent City majmuasidagi katta bog': ko'l, favvoralar, kechki yorug'lik shoulari va kafelar.",
+   "en": "Large park in the modern Tashkent City district with a lake, fountains, evening light shows and cafés."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Bepul",
+   "en": "Free",
+   "from": 0
+  },
+  "services": [
+   "cafe",
+   "kids",
+   "wc",
+   "photo",
+   "wheelchair"
+  ],
+  "tags": "favvora kechki"
+ },
+ {
+  "slug": "tashkent-city-mall",
+  "cat": "mall",
+  "city": "toshkent",
+  "geo": "Tashkent City Mall",
+  "name": {
+   "uz": "Tashkent City Mall",
+   "ru": "Tashkent City Mall",
+   "en": "Tashkent City Mall"
+  },
+  "aliases": "tashkent city mall toshkent siti moll siti mall",
+  "desc": {
+   "uz": "Tashkent City majmuasidagi yirik savdo markazi: brend do'konlar, food court, ko'ngilochar zonalar.",
+   "en": "Major shopping mall in the Tashkent City district: brand stores, food court and entertainment zones."
+  },
+  "hours": "1-7 10:00-22:00",
+  "price": {
+   "uz": "Kirish bepul",
+   "en": "Free entry",
+   "from": 0
+  },
+  "services": [
+   "parking",
+   "wifi",
+   "cafe",
+   "wc",
+   "kids",
+   "card",
+   "atm",
+   "wheelchair"
+  ],
+  "tags": "shopping"
+ },
+ {
+  "slug": "magic-city",
+  "cat": "entertainment",
+  "city": "toshkent",
+  "geo": "Magic City Tashkent",
+  "name": {
+   "uz": "Magic City bog'i",
+   "ru": "Парк Magic City",
+   "en": "Magic City Park"
+  },
+  "aliases": "magic city mejik siti",
+  "desc": {
+   "uz": "Ertak uslubidagi ko'ngilochar bog': attraksionlar, raqsga tushuvchi favvoralar, okeanarium va restoranlar.",
+   "en": "Fairy-tale themed entertainment park with rides, dancing fountains, an oceanarium and restaurants."
+  },
+  "hours": "1-7 10:00-23:00",
+  "price": {
+   "uz": "Kirish bepul, attraksionlar alohida",
+   "en": "Free entry; rides paid separately",
+   "from": 0
+  },
+  "services": [
+   "parking",
+   "cafe",
+   "kids",
+   "wc",
+   "card",
+   "photo"
+  ],
+  "tags": "bolalar favvora"
+ },
+ {
+  "slug": "hayvonot-bogi",
+  "cat": "park",
+  "city": "toshkent",
+  "wiki": "Tashkent Zoo",
+  "name": {
+   "uz": "Toshkent hayvonot bog'i",
+   "ru": "Ташкентский зоопарк",
+   "en": "Tashkent Zoo"
+  },
+  "aliases": "zoopark zoo",
+  "desc": {
+   "uz": "Markaziy Osiyodagi eng katta hayvonot bog'laridan biri, Botanika bog'i yonida.",
+   "en": "One of the largest zoos in Central Asia, next to the Botanical Garden."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "Kattalar ~25 000 so'm",
+   "en": "Adults ~25,000 UZS",
+   "from": 25000
+  },
+  "services": [
+   "parking",
+   "kids",
+   "cafe",
+   "wc"
+  ],
+  "tags": "bolalar"
+ },
+ {
+  "slug": "botanika-bogi",
+  "cat": "park",
+  "city": "toshkent",
+  "wiki": "Tashkent Botanical Garden",
+  "name": {
+   "uz": "Toshkent botanika bog'i",
+   "ru": "Ботанический сад Ташкента",
+   "en": "Tashkent Botanical Garden"
+  },
+  "aliases": "botanicheskiy sad botanical",
+  "desc": {
+   "uz": "Dunyoning turli burchaklaridan 4500 dan ortiq o'simlik turi. Shovqindan uzoq sokin sayr uchun.",
+   "en": "Over 4,500 plant species from around the world — a quiet escape from the city."
+  },
+  "hours": "1-7 08:00-19:00",
+  "price": {
+   "uz": "~15 000 so'm",
+   "en": "~15,000 UZS",
+   "from": 15000
+  },
+  "services": [
+   "parking",
+   "photo",
+   "wc"
+  ],
+  "tags": "tabiat",
+  "ll": [
+   41.3436,
+   69.318
+  ]
+ },
+ {
+  "slug": "yapon-bogi",
+  "cat": "park",
+  "city": "toshkent",
+  "geo": "Japanese Garden Tashkent",
+  "name": {
+   "uz": "Yapon bog'i",
+   "ru": "Японский сад",
+   "en": "Japanese Garden"
+  },
+  "aliases": "yaponskiy sad japanese garden",
+  "desc": {
+   "uz": "Yapon uslubidagi sokin bog': ko'l, ko'prikchalar va bahorda gullaydigan sakuralar.",
+   "en": "Tranquil Japanese-style garden with a pond, little bridges and spring cherry blossoms."
+  },
+  "hours": "1-7 09:00-19:00",
+  "price": {
+   "uz": "~15 000 so'm",
+   "en": "~15,000 UZS",
+   "from": 15000
+  },
+  "services": [
+   "photo",
+   "wc"
+  ],
+  "tags": "sakura"
+ },
+ {
+  "slug": "savitskiy-muzeyi",
+  "cat": "museum",
+  "city": "nukus",
+  "wiki": "Savitsky Museum",
+  "name": {
+   "uz": "I. Savitskiy nomidagi san'at muzeyi",
+   "ru": "Музей искусств им. Савицкого",
+   "en": "Savitsky Museum"
+  },
+  "aliases": "savitsky nukus museum",
+  "desc": {
+   "uz": "Sovet davrida taqiqlangan rus avangard san'atining dunyodagi eng yirik to'plamlaridan biri.",
+   "en": "Home to one of the world's largest collections of Soviet-banned Russian avant-garde art."
+  },
+  "hours": "1-6 09:00-17:00",
+  "price": {
+   "uz": "~40 000 so'm (xorijliklar), foto alohida",
+   "en": "~40,000 UZS (foreigners), photo extra",
+   "from": 40000
+  },
+  "services": [
+   "guide",
+   "cloakroom",
+   "souvenir"
+  ],
+  "tags": "avangard"
+ },
+ {
+  "slug": "xudoyorxon-saroyi",
+  "cat": "museum",
+  "city": "qoqon",
+  "wiki": "Palace of Khudayar Khan",
+  "name": {
+   "uz": "Xudoyorxon saroyi",
+   "ru": "Дворец Худояр-хана",
+   "en": "Palace of Khudayar Khan"
+  },
+  "aliases": "khudayar khan kokand",
+  "desc": {
+   "uz": "Qo'qon xonining XIX asr saroyi — rang-barang koshinlar bilan bezatilgan, ichida o'lkashunoslik muzeyi.",
+   "en": "19th-century palace of the Kokand khan with colourful tiled façades, now a local history museum."
+  },
+  "hours": "1-7 09:00-18:00",
+  "price": {
+   "uz": "~30 000 so'm",
+   "en": "~30,000 UZS",
+   "from": 30000
+  },
+  "services": [
+   "guide",
+   "photo",
+   "souvenir",
+   "parking"
+  ],
+  "tags": "saroy"
+ },
+ {
+  "slug": "chimyon",
+  "cat": "entertainment",
+  "city": "chimyon",
+  "wiki": "Chimgan",
+  "name": {
+   "uz": "Chimyon tog'lari",
+   "ru": "Чимган",
+   "en": "Chimgan Mountains"
+  },
+  "aliases": "chimgan chimgon",
+  "desc": {
+   "uz": "Toshkentdan ~80 km: qishda chang'i, yozda piyoda sayohat, otda sayr va kanat yo'li.",
+   "en": "~80 km from Tashkent: skiing in winter, hiking, horse riding and a chairlift in summer."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Kanat yo'li ~50 000 so'mdan",
+   "en": "Chairlift from ~50,000 UZS",
+   "from": 50000
+  },
+  "services": [
+   "parking",
+   "cafe",
+   "guide",
+   "photo"
+  ],
+  "tags": "tog' chang'i",
+  "ll": [
+   41.556,
+   70.023
+  ]
+ },
+ {
+  "slug": "amirsoy",
+  "cat": "entertainment",
+  "city": "chimyon",
+  "wiki": "Amirsoy",
+  "name": {
+   "uz": "Amirsoy tog' kurorti",
+   "ru": "Курорт Амирсой",
+   "en": "Amirsoy Mountain Resort"
+  },
+  "aliases": "amirsoy amirsay",
+  "desc": {
+   "uz": "Zamonaviy tog'-chang'i kurorti: gondola, trassalar, shale-mehmonxonalar va restoranlar.",
+   "en": "Modern ski resort with gondolas, slopes, chalets and restaurants."
+  },
+  "hours": "1-7 09:00-17:00",
+  "price": {
+   "uz": "Gondola / ski-pass ~200 000 so'mdan",
+   "en": "Gondola / ski pass from ~200,000 UZS",
+   "from": 200000
+  },
+  "services": [
+   "parking",
+   "cafe",
+   "wifi",
+   "wc",
+   "card",
+   "kids"
+  ],
+  "tags": "chang'i tog'",
+  "ll": [
+   41.496,
+   70.02
+  ]
+ },
+ {
+  "slug": "chorvoq",
+  "cat": "entertainment",
+  "city": "chimyon",
+  "wiki": "Charvak Reservoir",
+  "name": {
+   "uz": "Chorvoq suv ombori",
+   "ru": "Чарвакское водохранилище",
+   "en": "Charvak Reservoir"
+  },
+  "aliases": "charvak chorvoq",
+  "desc": {
+   "uz": "Tog'lar orasidagi feruza rangli suv havzasi — yozgi dam olish, plyajlar va suv sporti.",
+   "en": "Turquoise mountain reservoir — summer beaches, resorts and water sports."
+  },
+  "hours": "24/7",
+  "price": {
+   "uz": "Plyajlarga kirish dam olish maskaniga qarab",
+   "en": "Beach access depends on resort",
+   "from": 0
+  },
+  "services": [
+   "parking",
+   "cafe",
+   "kids"
+  ],
+  "tags": "plyaj yoz"
+ }
+]

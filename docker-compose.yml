@@ -1,0 +1,13 @@
+services:
+  sayyoh:
+    build: .
+    container_name: sayyoh-web
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${HOST_PORT:-8090}:3000"
+    volumes:
+      - sayyoh-data:/app/data
+
+volumes:
+  sayyoh-data:
