@@ -2,30 +2,77 @@
 import { db } from './db.js';
 import { openStatus } from '../../client/src/lib/hours.js';
 
-export const CATEGORIES = ['heritage', 'museum', 'attraction', 'park', 'entertainment', 'theater', 'cinema', 'mall', 'restaurant', 'hotel'];
+export const CATEGORIES = ['heritage', 'museum', 'attraction', 'park', 'zoo', 'entertainment', 'theater', 'cinema', 'restaurant', 'cafe', 'hotel', 'mall', 'market', 'shop', 'transport', 'services'];
 export const CITIES = {
   toshkent: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent', lat: 41.3111, lng: 69.2797 },
+  chimyon: { uz: 'Chimyon / Chorvoq', ru: 'Чимган / Чарвак', en: 'Chimgan / Charvak', lat: 41.55, lng: 70.0 },
+  angren: { uz: 'Angren / Ohangaron', ru: 'Ангрен / Ахангаран', en: 'Angren / Akhangaran', lat: 41.0167, lng: 70.1436 },
   samarqand: { uz: 'Samarqand', ru: 'Самарканд', en: 'Samarkand', lat: 39.6542, lng: 66.9597 },
   buxoro: { uz: 'Buxoro', ru: 'Бухара', en: 'Bukhara', lat: 39.7747, lng: 64.4286 },
+  navoiy: { uz: 'Navoiy', ru: 'Навои', en: 'Navoi', lat: 40.1033, lng: 65.3794 },
+  nurota: { uz: 'Nurota', ru: 'Нурата', en: 'Nurata', lat: 40.5614, lng: 65.6886 },
   xiva: { uz: 'Xiva', ru: 'Хива', en: 'Khiva', lat: 41.3783, lng: 60.3639 },
+  urganch: { uz: 'Urganch', ru: 'Ургенч', en: 'Urgench', lat: 41.55, lng: 60.6333 },
+  nukus: { uz: 'Nukus', ru: 'Нукус', en: 'Nukus', lat: 42.46, lng: 59.61 },
+  moynoq: { uz: 'Mo\'ynoq', ru: 'Муйнак', en: 'Moynaq', lat: 43.7683, lng: 59.0214 },
   shahrisabz: { uz: 'Shahrisabz', ru: 'Шахрисабз', en: 'Shahrisabz', lat: 39.0578, lng: 66.8342 },
-  nukus: { uz: 'Nukus', ru: 'Нукус', en: 'Nukus', lat: 42.4600, lng: 59.6100 },
-  fargona: { uz: "Farg'ona", ru: 'Фергана', en: 'Fergana', lat: 40.3864, lng: 71.7864 },
-  qoqon: { uz: "Qo'qon", ru: 'Коканд', en: 'Kokand', lat: 40.5286, lng: 70.9425 },
-  chimyon: { uz: 'Chimyon / Chorvoq', ru: 'Чимган / Чарвак', en: 'Chimgan / Charvak', lat: 41.55, lng: 70.0 },
+  qarshi: { uz: 'Qarshi', ru: 'Карши', en: 'Karshi', lat: 38.8606, lng: 65.7891 },
+  termiz: { uz: 'Termiz', ru: 'Термез', en: 'Termez', lat: 37.2242, lng: 67.2783 },
+  denov: { uz: 'Denov', ru: 'Денау', en: 'Denau', lat: 38.2667, lng: 67.9 },
+  jizzax: { uz: 'Jizzax', ru: 'Джизак', en: 'Jizzakh', lat: 40.1158, lng: 67.8422 },
+  zomin: { uz: 'Zomin', ru: 'Заамин', en: 'Zaamin', lat: 39.96, lng: 68.3958 },
+  guliston: { uz: 'Guliston', ru: 'Гулистан', en: 'Gulistan', lat: 40.4897, lng: 68.7842 },
+  fargona: { uz: 'Farg\'ona', ru: 'Фергана', en: 'Fergana', lat: 40.3864, lng: 71.7864 },
+  margilon: { uz: 'Marg\'ilon', ru: 'Маргилан', en: 'Margilan', lat: 40.4711, lng: 71.7247 },
+  qoqon: { uz: 'Qo\'qon', ru: 'Коканд', en: 'Kokand', lat: 40.5286, lng: 70.9425 },
+  andijon: { uz: 'Andijon', ru: 'Андижан', en: 'Andijan', lat: 40.7821, lng: 72.3442 },
+  namangan: { uz: 'Namangan', ru: 'Наманган', en: 'Namangan', lat: 40.9983, lng: 71.6726 },
 };
 // Qidiruvda kategoriya so'zlarini tanish uchun
 const CATEGORY_WORDS = {
-  heritage: 'obida obidalar madaniy meros tarixiy yodgorlik madrasa masjid maqbara heritage monument mosque madrasah памятник мечеть',
-  museum: 'muzey muzeylar museum музей',
-  attraction: 'diqqatga sazovor joy attraction bozor bazaar sight достопримечательность',
-  park: "park bog' xiyobon garden сад парк",
-  entertainment: "ko'ngilochar attraksion dam olish entertainment fun развлечения аттракцион",
-  theater: 'teatr opera balet theater theatre театр',
+  heritage: 'obida obidalar madaniy meros tarixiy yodgorlik madrasa masjid maqbara minora qala heritage monument mosque madrasah памятник мечеть медресе',
+  museum: 'muzey muzeylar museum galereya gallery музей галерея',
+  attraction: "diqqatga sazovor joy attraction sight manzara ko'rinish достопримечательность",
+  park: "park bog' xiyobon garden сад парк сквер",
+  zoo: "hayvonot bog'i zoo zoopark akvarium aquarium зоопарк океанариум",
+  entertainment: "ko'ngilochar attraksion dam olish akvapark entertainment fun развлечения аттракцион",
+  theater: 'teatr opera balet konsert filarmoniya theater theatre concert театр концерт',
   cinema: 'kino kinoteatr cinema movie кинотеатр кино',
-  mall: 'savdo markazi mall shopping magazin moll молл тц торговый',
-  restaurant: 'restoran kafe ovqat taom osh plov restaurant cafe food ресторан кафе',
-  hotel: "mehmonxona hotel otel hostel tunash гостиница отель",
+  restaurant: "restoran ovqat taom osh palov plov milliy taom fastfud lavash restaurant food fast ресторан еда",
+  cafe: "kafe choyxona qahvaxona kofe coffee cafe bar muzqaymoq кафе кофейня чайхана бар",
+  hotel: "mehmonxona hotel otel hostel tunash mehmon uyi guest house гостиница отель хостел",
+  mall: "savdo markazi mall shopping moll молл тц торговый центр",
+  market: "bozor bozorlar market bazaar dehqon bozori рынок базар",
+  shop: "do'kon dokon supermarket magazin suvenir souvenir shop store gilam magazin магазин сувенир супермаркет",
+  transport: 'transport транспорт',
+  services: 'xizmat xizmatlar services услуги',
+};
+// Aniq tur (OSM'dan): "dorixona" qidirilganda bank chiqmasligi uchun tur bo'yicha sinonimlar
+const KIND_WORDS = {
+  Sirk: 'sirk circus цирк',
+  Dorixona: 'dorixona apteka pharmacy аптека dori',
+  Bank: 'bank банк',
+  'Valyuta ayirboshlash': 'valyuta ayirboshlash obmen exchange обмен валюты',
+  Shifoxona: 'shifoxona kasalxona hospital больница klinika',
+  "Turistik ma'lumot markazi": 'turistik malumot info tourist information',
+  'Metro bekati': 'metro bekat metro station метро',
+  'Vokzal / bekat': 'vokzal temir yol poyezd train railway station вокзал поезд',
+  Avtovokzal: 'avtovokzal avtobus bus station автовокзал автобус',
+  Aeroport: 'aeroport airport аэропорт samolyot',
+  'Tezkor taomlar': 'fastfud fast food lavash burger',
+  Muzqaymoq: 'muzqaymoq ice cream мороженое',
+  Bar: 'bar pub бар', Pab: 'pab pub паб',
+  'Tungi klub': 'tungi klub nightclub клуб',
+  Hostel: 'hostel хостел', "Mehmon uyi": 'mehmon uyi guest house гостевой дом', Motel: 'motel мотель',
+  'Dam olish maskani': 'dam olish maskani resort база отдыха', Sanatoriy: 'sanatoriy sanatorium санаторий', Kemping: 'kemping camping кемпинг',
+  Supermarket: 'supermarket market oziq ovqat супермаркет продукты', Gipermarket: 'gipermarket hypermarket гипермаркет',
+  "Suvenir do'koni": 'suvenir souvenir сувенир', "Sovg'alar do'koni": "sovg'a gift подарки", Hunarmandchilik: 'hunarmand craft ремесло',
+  "Gilam do'koni": 'gilam carpet ковер', Zargarlik: 'zargarlik jewelry ювелир', "Kitob do'koni": 'kitob book книги',
+  Shirinliklar: 'shirinlik tort sweets кондитерская', "Choy do'koni": 'choy tea чай', Ziravorlar: 'ziravor spices специи',
+  Akvapark: 'akvapark water park аквапарк', "O'yin markazi": "o'yin game игровой", Bouling: 'bouling bowling боулинг',
+  'Muz maydoni': 'muz konki ice rink каток', Stadion: 'stadion stadium стадион', "Attraksionlar bog'i": 'attraksion luna park аттракционы',
+  'Manzarali nuqta': "manzara ko'rinish viewpoint смотровая", Galereya: 'galereya gallery галерея',
+  'Konsert zali': 'konsert concert концерт', 'Madaniyat markazi': 'madaniyat markazi culture дом культуры',
 };
 
 const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 's', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
@@ -80,7 +127,7 @@ function rowToPlace(r) {
     extra: parse(r.extra, {}), photos: parse(r.photos, []),
     source: r.source, sourceUrl: r.source_url, featured: !!r.featured,
     rating: r.rating_avg ? Math.round(r.rating_avg * 10) / 10 : null, reviews: r.rating_count || 0,
-    updatedAt: r.updated_at,
+    updatedAt: r.updated_at, edited: !!r.edited, hidden: !!r.hidden,
   };
 }
 
@@ -91,7 +138,7 @@ export function loadPlaces() {
   cache = rows.map(rowToPlace).map((p) => {
     const city = CITIES[p.city] || {};
     p._name = new Set(tokens([p.name.uz, p.name.ru, p.name.en, p.aliases].join(' ')));
-    p._meta = new Set(tokens([city.uz, city.ru, city.en, p.city, CATEGORY_WORDS[p.category], p.extra?.cuisine, p.extra?.tags].join(' ')));
+    p._meta = new Set(tokens([city.uz, city.ru, city.en, p.city, CATEGORY_WORDS[p.category], p.extra?.cuisine, p.extra?.tags, p.extra?.kind, KIND_WORDS[p.extra?.kind]].join(' ')));
     p._desc = new Set(tokens([p.desc.uz, p.desc.en, p.address].join(' ')));
     p._fullName = norm([p.name.uz, p.name.ru, p.name.en].join(' | '));
     return p;
@@ -119,16 +166,23 @@ function tokenScore(q, set, weight) {
 }
 
 export function scorePlace(p, qTokens, qNorm) {
+  return scoreDetail(p, qTokens, qNorm).s;
+}
+
+// s — umumiy ball; strong — har bir so'z nomda yoki turida (tavsifda emas) aniq/boshlanishi bilan topilgan
+function scoreDetail(p, qTokens, qNorm) {
   let total = 0;
+  let weakest = Infinity;
   for (const q of qTokens) {
     const s = Math.max(tokenScore(q, p._name, 1.6), tokenScore(q, p._meta, 0.9), tokenScore(q, p._desc, 0.35));
-    if (s === 0) return 0; // har bir so'z biror joyda topilishi shart
+    if (s === 0) return { s: 0, strong: false }; // har bir so'z biror joyda topilishi shart
     total += s;
+    if (s < weakest) weakest = s;
   }
   if (qNorm.length > 3 && p._fullName.includes(qNorm)) total += 4;
   if (p.featured) total += 0.8;
   if (p.photos.length) total += 0.3;
-  return total;
+  return { s: total, strong: weakest >= 2.5 };
 }
 
 /** Ro'yxat uchun yengil ko'rinish */
@@ -137,7 +191,7 @@ export function brief(p, lang = 'uz', origin) {
   const o = {
     id: p.id, slug: p.slug, category: p.category, city: p.city, name: p.name,
     lat: p.lat, lng: p.lng, address: p.address, rating: p.rating, reviews: p.reviews,
-    priceFrom: p.price.from, photo: p.photos[0]?.src || null, featured: p.featured,
+    priceFrom: p.price.from, photo: p.photos[0]?.src || null, featured: p.featured, hidden: p.hidden || undefined, source: p.source,
     open: st.state, cuisine: p.extra?.cuisine || null, stars: p.extra?.stars || null,
     short: (p.desc[lang === 'en' ? 'en' : 'uz'] || p.desc.uz || p.desc.en || '').slice(0, 140),
   };
@@ -145,8 +199,10 @@ export function brief(p, lang = 'uz', origin) {
   return o;
 }
 
-export function search({ q = '', category, city, open, lat, lng, radius, sort, limit = 200, featured, lang }) {
+export function search({ q = '', category, city, open, lat, lng, radius, sort, limit = 200, offset = 0, featured, lang, includeHidden, source, pins }) {
   let list = allPlaces();
+  if (!includeHidden) list = list.filter((p) => !p.hidden);
+  if (source) list = list.filter((p) => (source === 'edited' ? p.edited : p.source === source));
   const cats = category ? String(category).split(',').filter(Boolean) : null;
   if (cats) list = list.filter((p) => cats.includes(p.category));
   if (city) list = list.filter((p) => p.city === city);
@@ -159,7 +215,12 @@ export function search({ q = '', category, city, open, lat, lng, radius, sort, l
   const qTokens = tokens(q).filter((t) => t.length >= 2 || /\d/.test(t));
   if (qTokens.length) {
     const qn = norm(q);
-    scored = list.map((p) => ({ p, s: scorePlace(p, qTokens, qn) })).filter((x) => x.s > 0);
+    scored = list.map((p) => ({ p, ...scoreDetail(p, qTokens, qn) })).filter((x) => x.s > 0);
+    // Masofa bo'yicha saralashda (eng yaqini) faqat kuchli mosliklar qoldiriladi — agar shunday natija bo'lsa
+    if (sort === 'distance' && origin) {
+      const strong = scored.filter((x) => x.strong);
+      if (strong.length) scored = strong;
+    }
   } else {
     scored = list.map((p) => ({ p, s: (p.featured ? 2 : 0) + (p.photos.length ? 1 : 0) + (p.rating || 0) / 5 }));
   }
@@ -169,16 +230,26 @@ export function search({ q = '', category, city, open, lat, lng, radius, sort, l
   else scored.sort((a, b) => b.s - a.s);
 
   const total = scored.length;
-  return { total, items: scored.slice(0, Math.min(Number(limit) || 200, 3000)).map((x) => brief(x.p, lang, origin)) };
+  const off = Math.max(Number(offset) || 0, 0);
+  const res = { total, items: scored.slice(off, off + Math.min(Number(limit) || 200, 500)).map((x) => brief(x.p, lang, origin)) };
+  // Xarita uchun ixcham ro'yxat: [id, slug, lat, lng, kategoriya, nom, tavsiya, rasm]
+  if (pins) {
+    const l = lang === 'ru' || lang === 'en' ? lang : 'uz';
+    res.pins = scored.map(({ p }) => [p.id, p.slug, Math.round(p.lat * 1e5) / 1e5, Math.round(p.lng * 1e5) / 1e5,
+      CATEGORIES.indexOf(p.category), p.name[l] || p.name.uz, p.featured ? 1 : 0, p.photos[0]?.src || 0]);
+  }
+  return res;
 }
 
-export function nearby(place, { radiusKm = 2, limit = 6 } = {}) {
-  const groups = { restaurant: [], hotel: [], other: [] };
+export function nearby(place, { radiusKm = 2, limit = 8 } = {}) {
+  const groups = { restaurant: [], hotel: [], services: [], other: [] };
   for (const p of allPlaces()) {
-    if (p.id === place.id) continue;
+    if (p.id === place.id || p.hidden) continue;
     const d = haversine(place, p);
     if (d > radiusKm * (p.category === 'hotel' ? 1.5 : 1)) continue;
-    const key = p.category === 'restaurant' ? 'restaurant' : p.category === 'hotel' ? 'hotel' : 'other';
+    const key = ['restaurant', 'cafe'].includes(p.category) ? 'restaurant' : p.category === 'hotel' ? 'hotel'
+      : ['services', 'transport'].includes(p.category) ? 'services' : 'other';
+    if (key === 'other' && ['shop', 'mall', 'market'].includes(p.category) && d > 1) continue;
     groups[key].push({ ...brief(p), distance: Math.round(d * 100) / 100 });
   }
   for (const k of Object.keys(groups)) groups[k] = groups[k].sort((a, b) => a.distance - b.distance).slice(0, limit);
@@ -219,10 +290,24 @@ export function toRow(p) {
   };
 }
 
-export function upsertPlace(p) {
-  const row = toRow(p);
-  db.prepare(`INSERT INTO places (${COLS.join(',')}) VALUES (${COLS.map((c) => '@' + c).join(',')})
-    ON CONFLICT(slug) DO UPDATE SET ${COLS.filter((c) => c !== 'slug').map((c) => `${c}=excluded.${c}`).join(',')}, updated_at=datetime('now')`).run(row);
-  invalidate();
+const ALL_COLS = [...COLS, 'edited', 'hidden'];
+// seed=true: admin tahrirlagan (edited=1) yoki o'chirgan joylarga tegmaydi
+export function upsertPlace(p, { seed = false } = {}) {
+  if (seed && db.prepare('SELECT 1 FROM deleted_slugs WHERE slug=?').get(p.slug)) return null;
+  const row = { ...toRow(p), edited: seed ? 0 : 1, hidden: p.hidden ? 1 : 0 };
+  db.prepare(`INSERT INTO places (${ALL_COLS.join(',')}) VALUES (${ALL_COLS.map((c) => '@' + c).join(',')})
+    ON CONFLICT(slug) DO UPDATE SET ${ALL_COLS.filter((c) => c !== 'slug' && !(seed && c === 'hidden')).map((c) => `${c}=excluded.${c}`).join(',')}, updated_at=datetime('now')
+    ${seed ? 'WHERE places.edited=0' : ''}`).run(row);
+  if (!seed) invalidate();
   return db.prepare('SELECT id FROM places WHERE slug=?').get(row.slug).id;
+}
+
+export function nearestCity(lat, lng) {
+  let best = null;
+  let bd = Infinity;
+  for (const [k, c] of Object.entries(CITIES)) {
+    const d = haversine({ lat, lng }, c);
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
 }

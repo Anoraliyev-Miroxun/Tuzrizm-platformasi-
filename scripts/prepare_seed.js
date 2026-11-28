@@ -17,6 +17,7 @@ let bytes = 0;
 for (const p of places) {
   const kept = [];
   for (const ph of p.photos || []) {
+    if (/^https:\/\//.test(ph.src)) { kept.push(ph); continue; } // Commons rasmlari to'g'ridan-to'g'ri
     const name = path.basename(ph.src);
     const src = path.join(RAW_IMG, name);
     const dst = path.join(OUT_IMG, name);

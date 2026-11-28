@@ -16,6 +16,16 @@ CITIES = {  # south, west, north, east
     "nukus":      (42.44, 59.58, 42.49, 59.64),
     "fargona":    (40.36, 71.75, 40.40, 71.81),
     "qoqon":      (40.51, 70.92, 40.55, 70.96),
+    "margilon":   (40.45, 71.70, 40.49, 71.75),
+    "andijon":    (40.74, 72.30, 40.81, 72.40),
+    "namangan":   (40.97, 71.61, 41.03, 71.71),
+    "urganch":    (41.52, 60.58, 41.58, 60.68),
+    "qarshi":     (38.83, 65.75, 38.89, 65.83),
+    "termiz":     (37.20, 67.22, 37.26, 67.33),
+    "navoiy":     (40.07, 65.33, 40.13, 65.42),
+    "jizzax":     (40.09, 67.80, 40.14, 67.88),
+    "guliston":   (40.47, 68.75, 40.51, 68.81),
+    "chimyon":    (41.48, 69.90, 41.65, 70.10),
 }
 SELECTORS = [
     'nwr["amenity"="cinema"]["name"]', 'nwr["amenity"="theatre"]["name"]',
@@ -34,7 +44,7 @@ def query(q):
         url = MIRRORS[attempt % len(MIRRORS)]
         try:
             req = urllib.request.Request(url, data=data, headers={"User-Agent": "TurizmPlatform/1.0"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=200) as r:
                 d = json.loads(r.read())
             if d.get("remark", "").startswith("runtime error"):
                 raise RuntimeError(d["remark"])
@@ -44,6 +54,17 @@ def query(q):
             time.sleep(5 * (attempt + 1))
     raise SystemExit("Overpass javob bermadi")
 
+
+# Butun mamlakat bo'yicha tarixiy obidalar va muzeylar (shahar chegarasidan tashqaridagilar ham)
+f = OUT / "osm_country_historic.json"
+if not f.exists() or "--force" in sys.argv:
+    q = ('[out:json][timeout:180];area["ISO3166-1"="UZ"][admin_level=2]->.uz;('
+         'nwr["historic"]["name"](area.uz);nwr["tourism"="museum"]["name"](area.uz);'
+         'nwr["heritage"]["name"](area.uz);nwr["tourism"="attraction"]["name"](area.uz););out center tags;')
+    els = query(q)
+    f.write_text(json.dumps(els, ensure_ascii=False))
+    print(f"mamlakat obidalari: {len(els)} ta obyekt")
+    time.sleep(3)
 
 for city, (s, w, n, e) in CITIES.items():
     f = OUT / f"osm_{city}.json"

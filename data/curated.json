@@ -147,7 +147,7 @@
  },
  {
   "slug": "siyob-bozori",
-  "cat": "attraction",
+  "cat": "market",
   "city": "samarqand",
   "wiki": "Siyob Bazaar",
   "name": {
@@ -647,7 +647,7 @@
  },
  {
   "slug": "chorsu-bozori",
-  "cat": "attraction",
+  "cat": "market",
   "city": "toshkent",
   "wiki": "Chorsu Bazaar",
   "name": {
@@ -947,7 +947,7 @@
  },
  {
   "slug": "hayvonot-bogi",
-  "cat": "park",
+  "cat": "zoo",
   "city": "toshkent",
   "wiki": "Tashkent Zoo",
   "name": {

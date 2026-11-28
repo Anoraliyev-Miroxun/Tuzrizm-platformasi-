@@ -1,5 +1,6 @@
 import {
-  BedDouble, Camera, Clapperboard, Drama, FerrisWheel, Landmark, Library, ShoppingBag, Star, Trees, UtensilsCrossed,
+  BedDouble, Camera, Clapperboard, Coffee, Drama, FerrisWheel, Landmark, Library, PawPrint, Pill, Plane, ShoppingBag,
+  ShoppingBasket, Star, Store, Trees, UtensilsCrossed,
 } from 'lucide-react';
 import { createContext, useContext } from 'react';
 import { Link } from 'react-router-dom';
@@ -11,12 +12,18 @@ export const CATS = {
   museum: { color: '#7c3aed', Icon: Library },
   attraction: { color: '#0e7c86', Icon: Camera },
   park: { color: '#15803d', Icon: Trees },
+  zoo: { color: '#65a30d', Icon: PawPrint },
   entertainment: { color: '#db2777', Icon: FerrisWheel },
   theater: { color: '#b45309', Icon: Drama },
-  cinema: { color: '#4b5563', Icon: Clapperboard },
-  mall: { color: '#0369a1', Icon: ShoppingBag },
+  cinema: { color: '#475569', Icon: Clapperboard },
   restaurant: { color: '#dc2626', Icon: UtensilsCrossed },
+  cafe: { color: '#a16207', Icon: Coffee },
   hotel: { color: '#0f766e', Icon: BedDouble },
+  mall: { color: '#0369a1', Icon: ShoppingBag },
+  market: { color: '#ea580c', Icon: ShoppingBasket },
+  shop: { color: '#9333ea', Icon: Store },
+  transport: { color: '#334155', Icon: Plane },
+  services: { color: '#059669', Icon: Pill },
 };
 export const CAT_ORDER = Object.keys(CATS);
 
@@ -107,6 +114,7 @@ export function PlaceCard({ p, onHover, onFocusMap, compact }) {
           {onFocusMap && (
             <button type="button" className="link-btn small" onClick={() => onFocusMap(p)}>{t('zoom_to')}</button>
           )}
+          {!compact && <Link to={`/yol/${p.slug}`} className="route-chip" title={t('directions')}>➤ {t('directions')}</Link>}
         </div>
       </div>
     </article>

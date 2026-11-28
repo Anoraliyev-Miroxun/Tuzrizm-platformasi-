@@ -27,14 +27,24 @@ function catIcon(cat, active, featured) {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export default function MapView({ places = [], hoverId, focus, userPos, fitKey, polyline, zoom = 6, center, className = '', single }) {
+export const CAT_KEYS = ['heritage', 'museum', 'attraction', 'park', 'zoo', 'entertainment', 'theater', 'cinema', 'restaurant', 'cafe', 'hotel', 'mall', 'market', 'shop', 'transport', 'services'];
+// Server /places?pins=1 ixcham formatini xarita obyektlariga aylantirish
+export const fromPins = (pins = []) => pins.map(([id, slug, lat, lng, c, name, featured, photo]) => ({
+  id, slug, lat, lng, category: CAT_KEYS[c], name: { uz: name, ru: name, en: name }, featured: !!featured, photo: photo || null,
+}));
+
+export default function MapView({ places = [], hoverId, focus, userPos, userAcc, fitKey, polyline, routeLine, zoom = 6, center, className = '', single, onRoute }) {
   const el = useRef(null);
   const map = useRef(null);
   const layer = useRef(null);
   const markers = useRef(new Map());
   const userMk = useRef(null);
   const line = useRef(null);
+  const rline = useRef(null);
+  const accCircle = useRef(null);
   const nav = useRef(null);
+  const onRouteRef = useRef(onRoute);
+  onRouteRef.current = onRoute;
   const navigate = useNavigate();
   const { lang, t } = useI18n();
   nav.current = navigate;
@@ -54,6 +64,8 @@ export default function MapView({ places = [], hoverId, focus, userPos, fitKey, 
       iconCreateFunction: (c) => L.divIcon({ html: `<div class="mk-cluster">${c.getChildCount()}</div>`, className: '', iconSize: [40, 40] }),
     }).addTo(m);
     m.getContainer().addEventListener('click', (e) => {
+      const r = e.target.closest('a[data-route]');
+      if (r) { e.preventDefault(); if (onRouteRef.current) onRouteRef.current(r.dataset.route); else nav.current(`/yol/${r.dataset.route}`); return; }
       const a = e.target.closest('a[data-slug]');
       if (a) { e.preventDefault(); nav.current(`/joy/${a.dataset.slug}`); }
     });
@@ -75,7 +87,8 @@ export default function MapView({ places = [], hoverId, focus, userPos, fitKey, 
         const img = p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy"/>` : '';
         mk.bindPopup(`<div class="pop">${img}<div class="pop-b"><span class="pop-cat" style="--c:${CATS[p.category]?.color}">${esc(pick(CATEGORY_LABELS[p.category], lang))}</span>
           <strong>${esc(pick(p.name, lang))}</strong>${p.address ? `<span class="pop-addr">${esc(p.address)}</span>` : ''}
-          <a href="/joy/${esc(p.slug)}" data-slug="${esc(p.slug)}" class="pop-link">${esc(t('details'))} →</a></div></div>`, { maxWidth: 260, minWidth: 220 });
+          <div class="pop-actions"><a href="/joy/${esc(p.slug)}" data-slug="${esc(p.slug)}" class="pop-link">${esc(t('details'))} →</a>
+          <a href="/yol/${esc(p.slug)}" data-route="${esc(p.slug)}" class="pop-route">${esc(t('directions'))}</a></div></div></div>`, { maxWidth: 260, minWidth: 220 });
       }
       markers.current.set(p.id, mk);
       return mk;
@@ -86,6 +99,7 @@ export default function MapView({ places = [], hoverId, focus, userPos, fitKey, 
   // Natijalarga moslab ko'rinishni o'zgartirish
   useEffect(() => {
     const m = map.current;
+    if (m && routeLine?.length > 1) { m.fitBounds(L.latLngBounds(routeLine).pad(0.15), { maxZoom: 17 }); return; }
     if (!m || !places.length) return;
     if (places.length === 1) { m.setView([places[0].lat, places[0].lng], single ? 15 : 15); return; }
     const b = L.latLngBounds(places.map((p) => [p.lat, p.lng]));
@@ -114,13 +128,29 @@ export default function MapView({ places = [], hoverId, focus, userPos, fitKey, 
   useEffect(() => {
     if (!map.current) return;
     if (userMk.current) { userMk.current.remove(); userMk.current = null; }
+    if (accCircle.current) { accCircle.current.remove(); accCircle.current = null; }
     if (userPos) {
       userMk.current = L.marker([userPos.lat, userPos.lng], {
         icon: L.divIcon({ className: '', html: '<div class="mk-me"></div>', iconSize: [20, 20], iconAnchor: [10, 10] }),
         zIndexOffset: 2000, title: t('my_location'),
       }).addTo(map.current);
+      if (userAcc && userAcc < 1500) {
+        accCircle.current = L.circle([userPos.lat, userPos.lng], { radius: userAcc, color: '#2563eb', weight: 1, fillOpacity: 0.08, interactive: false }).addTo(map.current);
+      }
     }
-  }, [userPos, t]);
+  }, [userPos, userAcc, t]);
+
+  // Navigator yo'li
+  useEffect(() => {
+    if (!map.current) return;
+    if (rline.current) { rline.current.remove(); rline.current = null; }
+    if (routeLine?.length > 1) {
+      rline.current = L.layerGroup([
+        L.polyline(routeLine, { color: '#ffffff', weight: 10, opacity: 0.9, interactive: false }),
+        L.polyline(routeLine, { color: '#2563eb', weight: 6, opacity: 0.95, interactive: false }),
+      ]).addTo(map.current);
+    }
+  }, [routeLine]);
 
   // Sayohat chizig'i
   useEffect(() => {

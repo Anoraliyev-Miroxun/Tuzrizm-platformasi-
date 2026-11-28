@@ -13,15 +13,15 @@ import { attachUser, login, logout, publicUser, register, requireAdmin, requireU
 import { db, UPLOAD_DIR } from './db.js';
 import {
   allPlaces, CATEGORIES, CITIES, findById, findBySlug, invalidate, brief,
-  nearby, publicPlace, search, stats, upsertPlace,
+  nearby, nearestCity, publicPlace, search, stats, upsertPlace,
 } from './places.js';
-import { runSeed } from './seed.js';
+import { seedIfChanged } from './seed.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const CLIENT_DIST = path.resolve(__dirname, '../../client/dist');
 
-if (db.prepare('SELECT COUNT(*) c FROM places').get().c === 0) runSeed();
+seedIfChanged();
 
 const app = express();
 app.set('trust proxy', 1);
@@ -30,7 +30,7 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org', 'https://upload.wikimedia.org', 'https://thumb.wikimedia.org'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       scriptSrc: ["'self'"],
@@ -67,7 +67,9 @@ api.get('/meta', (_req, res) => res.json({ categories: CATEGORIES, cities: CITIE
 // ---------- Joylar ----------
 api.get('/places', (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json(search({ ...req.query, open: req.query.open === '1', featured: req.query.featured === '1' }));
+  const isAdmin = req.user?.role === 'admin';
+  res.json(search({ ...req.query, open: req.query.open === '1', featured: req.query.featured === '1',
+    includeHidden: isAdmin && req.query.all === '1', source: isAdmin ? req.query.source : undefined, pins: req.query.pins === '1' }));
 });
 
 api.get('/suggest', (req, res) => {
@@ -77,7 +79,7 @@ api.get('/suggest', (req, res) => {
 
 api.get('/places/:slug', (req, res) => {
   const p = findBySlug(req.params.slug);
-  if (!p) return res.status(404).json({ error: 'not_found', message: 'Joy topilmadi' });
+  if (!p || (p.hidden && req.user?.role !== 'admin')) return res.status(404).json({ error: 'not_found', message: 'Joy topilmadi' });
   const reviews = db.prepare(`SELECT r.id, r.rating, r.text, r.created_at, u.name, r.user_id
     FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.place_id = ? ORDER BY r.created_at DESC LIMIT 50`).all(p.id);
   const me = req.user ? {
@@ -107,6 +109,43 @@ api.delete('/reviews/:id', requireUser, (req, res) => {
   db.prepare('DELETE FROM reviews WHERE id=?').run(r.id);
   invalidate();
   res.json({ ok: true });
+});
+
+// ---------- Navigator: yo'l hisoblash (OpenStreetMap / OSRM, FOSSGIS serveri) ----------
+const routeCache = new Map();
+const routeLimiter = rateLimit({ windowMs: 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false });
+api.get('/route', routeLimiter, async (req, res, next) => {
+  try {
+    const nums = [req.query.flat, req.query.flng, req.query.tlat, req.query.tlng].map(Number);
+    if (nums.some((n) => !Number.isFinite(n))) return res.status(400).json({ error: 'coords' });
+    const [flat, flng, tlat, tlng] = nums;
+    const inUz = (la, lo) => la > 36 && la < 46.5 && lo > 55 && lo < 74;
+    if (!inUz(tlat, tlng)) return res.status(400).json({ error: 'coords' });
+    const mode = req.query.mode === 'car' ? 'car' : 'foot';
+    const key = [mode, flat.toFixed(4), flng.toFixed(4), tlat.toFixed(5), tlng.toFixed(5)].join(',');
+    if (routeCache.has(key)) return res.json(routeCache.get(key));
+    const url = `https://routing.openstreetmap.de/routed-${mode}/route/v1/driving/${flng},${flat};${tlng},${tlat}?overview=full&geometries=geojson&steps=true&alternatives=false`;
+    const r = await fetch(url, { headers: { 'User-Agent': 'SayyohUz/1.0 (tourism navigator)' }, signal: AbortSignal.timeout(15000) });
+    const d = await r.json().catch(() => null);
+    if (!r.ok || d?.code !== 'Ok' || !d.routes?.length) {
+      return res.status(502).json({ error: 'route', message: "Yo'l topilmadi" });
+    }
+    const rt = d.routes[0];
+    const out = {
+      mode, distance: Math.round(rt.distance), duration: Math.round(rt.duration),
+      line: rt.geometry.coordinates.map(([lo, la]) => [Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5]),
+      steps: rt.legs.flatMap((l) => l.steps).map((s) => ({
+        type: s.maneuver.type, mod: s.maneuver.modifier || '', exit: s.maneuver.exit || null, name: s.name || '',
+        distance: Math.round(s.distance), loc: [s.maneuver.location[1], s.maneuver.location[0]],
+      })),
+    };
+    if (routeCache.size > 500) routeCache.delete(routeCache.keys().next().value);
+    routeCache.set(key, out);
+    res.json(out);
+  } catch (e) {
+    if (e.name === 'TimeoutError') return res.status(504).json({ error: 'route', message: "Yo'l xizmati javob bermadi" });
+    next(e);
+  }
 });
 
 // ---------- Sevimlilar ----------
@@ -189,6 +228,7 @@ api.post('/admin/places', requireAdmin, (req, res) => {
   let slug = slugify(req.body.slug || req.body.name.en || req.body.name.uz);
   while (findBySlug(slug)) slug += '-' + crypto.randomInt(10, 99);
   const id = upsertPlace({ ...req.body, slug, source: 'admin' });
+  db.prepare('DELETE FROM deleted_slugs WHERE slug=?').run(slug);
   res.status(201).json({ id, slug });
 });
 api.put('/admin/places/:id', requireAdmin, (req, res) => {
@@ -200,9 +240,58 @@ api.put('/admin/places/:id', requireAdmin, (req, res) => {
   res.json({ id: cur.id, slug: cur.slug });
 });
 api.delete('/admin/places/:id', requireAdmin, (req, res) => {
-  db.prepare('DELETE FROM places WHERE id=?').run(req.params.id);
+  const cur = findById(req.params.id);
+  if (!cur) return res.status(404).json({ error: 'not_found' });
+  db.prepare('INSERT OR IGNORE INTO deleted_slugs(slug) VALUES (?)').run(cur.slug);
+  db.prepare('DELETE FROM places WHERE id=?').run(cur.id);
   invalidate();
   res.json({ ok: true });
+});
+api.patch('/admin/places/:id', requireAdmin, (req, res) => {
+  // Tezkor o'zgarishlar: yashirish/ko'rsatish, tavsiya etish
+  const cur = findById(req.params.id);
+  if (!cur) return res.status(404).json({ error: 'not_found' });
+  const next = { ...cur };
+  if ('hidden' in (req.body || {})) next.hidden = !!req.body.hidden;
+  if ('featured' in (req.body || {})) next.featured = !!req.body.featured;
+  upsertPlace({ ...next, sourceUrl: cur.sourceUrl });
+  res.json({ ok: true });
+});
+// Joy qo'shishda dublikatni oldini olish: shu nuqta atrofidagi joylar
+api.get('/admin/near', requireAdmin, (req, res) => {
+  const lat = Number(req.query.lat);
+  const lng = Number(req.query.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.status(400).json({ error: 'coords' });
+  const r = search({ lat, lng, radius: 0.3, sort: 'distance', limit: 8, includeHidden: true });
+  res.json({ city: nearestCity(lat, lng), items: r.items });
+});
+// Manzil/nom bo'yicha koordinata topish (OpenStreetMap Nominatim, faqat O'zbekiston)
+api.get('/admin/geocode', requireAdmin, async (req, res, next) => {
+  try {
+    const q = String(req.query.q || '').trim().slice(0, 200);
+    if (q.length < 3) return res.json({ items: [] });
+    const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'jsonv2', countrycodes: 'uz', limit: '6', 'accept-language': 'uz,ru,en' });
+    const r = await fetch(url, { headers: { 'User-Agent': 'SayyohUz/1.0 (admin geocoder)' }, signal: AbortSignal.timeout(10000) });
+    if (!r.ok) return res.status(502).json({ error: 'geocode', message: 'Xarita xizmati javob bermadi' });
+    const d = await r.json();
+    res.json({ items: d.map((x) => ({ name: x.display_name, lat: Number(x.lat), lng: Number(x.lon), type: x.type })) });
+  } catch (e) { next(e); }
+});
+api.get('/admin/users', requireAdmin, (_req, res) => {
+  res.json({ items: db.prepare(`SELECT u.id, u.name, u.email, u.role, u.created_at,
+    (SELECT COUNT(*) FROM reviews WHERE user_id=u.id) reviews, (SELECT COUNT(*) FROM favorites WHERE user_id=u.id) favorites
+    FROM users u ORDER BY u.id DESC LIMIT 500`).all() });
+});
+api.patch('/admin/users/:id', requireAdmin, (req, res) => {
+  const role = req.body?.role;
+  if (!['user', 'admin'].includes(role)) return res.status(400).json({ error: 'role' });
+  if (Number(req.params.id) === req.user.id) return res.status(400).json({ error: 'self', message: "O'zingizning huquqingizni o'zgartira olmaysiz" });
+  db.prepare('UPDATE users SET role=? WHERE id=?').run(role, req.params.id);
+  res.json({ ok: true });
+});
+api.get('/admin/reviews', requireAdmin, (_req, res) => {
+  res.json({ items: db.prepare(`SELECT r.id, r.rating, r.text, r.created_at, u.name user_name, u.email, p.slug, p.name_uz place
+    FROM reviews r JOIN users u ON u.id=r.user_id JOIN places p ON p.id=r.place_id ORDER BY r.created_at DESC LIMIT 200`).all() });
 });
 api.post('/admin/upload', requireAdmin, upload.array('photos', 10), async (req, res) => {
   const dir = path.join(UPLOAD_DIR, 'places');

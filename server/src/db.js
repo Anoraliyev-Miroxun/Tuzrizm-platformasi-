@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS trip_items (
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 `);
 
+// Migratsiyalar (eski bazalar uchun)
+const placeCols = db.prepare('PRAGMA table_info(places)').all().map((c) => c.name);
+// edited=1 — joy admin tomonidan qo'shilgan yoki tahrirlangan: seed uni qayta yozmaydi
+if (!placeCols.includes('edited')) db.exec('ALTER TABLE places ADD COLUMN edited INTEGER NOT NULL DEFAULT 0');
+if (!placeCols.includes('hidden')) db.exec('ALTER TABLE places ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0');
+// Admin o'chirgan seed joylari keyingi seed'da qaytib kelmasligi uchun
+db.exec('CREATE TABLE IF NOT EXISTS deleted_slugs (slug TEXT PRIMARY KEY, deleted_at TEXT DEFAULT (datetime(\'now\')))');
+db.exec("UPDATE places SET edited=1 WHERE source='admin' AND edited=0");
+
 export function getSetting(key) {
   return db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value;
 }

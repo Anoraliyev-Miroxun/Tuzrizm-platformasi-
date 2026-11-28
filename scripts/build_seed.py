@@ -184,6 +184,8 @@ def import_osm(existing):
     out = []
     for f in sorted(RAW.glob("osm_*.json")):
         city = f.stem.replace("osm_", "")
+        if city == "country_historic":
+            continue
         seen = set()
         for el in json.loads(f.read_text()):
             t = el.get("tags", {})
@@ -272,7 +274,9 @@ def main():
                        "services": p.get("services", []), "phone": p.get("phone", ""),
                        "website": p.get("website", ""), "extra": {"tags": p.get("tags", "")},
                        "photos": photos, "source": "curated", "source_url": src_url, "featured": True})
-    osm = import_osm(places)
+    import heritage
+    places += heritage.wikidata_places(places, get_json, strip_html)
+    osm = heritage.osm_all_places(places)
     print(f"OSM'dan: {len(osm)} ta joy")
     places += osm
     (ROOT / "data" / "seed.json").write_text(json.dumps(places, ensure_ascii=False, indent=1))

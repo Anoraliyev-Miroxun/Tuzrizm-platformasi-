@@ -1,9 +1,9 @@
-import { Clock, List, LocateFixed, Map as MapIcon, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronDown, Clock, Info as InfoIc, List, LocateFixed, Map as MapIcon, Navigation, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api, qs } from '../api.js';
 import { CATEGORY_LABELS, pick, useI18n } from '../i18n.js';
-import MapView from '../MapView.jsx';
+import MapView, { fromPins } from '../MapView.jsx';
 import { CAT_ORDER, CATS, CatIcon, Empty, PlaceCard } from '../ui.jsx';
 
 const PAGE = 30;
@@ -74,6 +74,33 @@ function SearchBox({ value, onSubmit }) {
   );
 }
 
+function Legend({ counts }) {
+  const { t, lang } = useI18n();
+  const [open, setOpen] = useState(() => {
+    try {
+      const v = localStorage.getItem('legend');
+      return v ? v === '1' : window.innerWidth > 1280; // kichik ekranda yopiq holda
+    } catch { return window.innerWidth > 1280; }
+  });
+  const toggle = () => setOpen((v) => { try { localStorage.setItem('legend', v ? '0' : '1'); } catch { /* */ } return !v; });
+  return (
+    <div className={`legend ${open ? 'open' : ''}`}>
+      <button className="legend-head" onClick={toggle} aria-expanded={open}><InfoIc size={15} /> {t('legend')} <ChevronDown size={15} className="chev" /></button>
+      {open && (
+        <ul>
+          {CAT_ORDER.map((c) => (
+            <li key={c}><span className="lg-pin" style={{ '--c': CATS[c].color }}><CatIcon cat={c} size={12} /></span>{pick(CATEGORY_LABELS[c], lang)}{counts?.[c] ? <small>{counts[c].toLocaleString()}</small> : null}</li>
+          ))}
+          <li><span className="lg-cluster">12</span>{t('cluster_hint')}</li>
+          <li><span className="lg-me" />{t('you_here')}</li>
+          <li><span className="lg-route" />{t('route_line')}</li>
+          <li><span className="lg-pin lg-feat" style={{ '--c': '#d97706' }}>★</span>{t('featured')}</li>
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function Explore() {
   const { t, lang } = useI18n();
   const [sp, setSp] = useSearchParams();
@@ -83,7 +110,10 @@ export default function Explore() {
   const open = sp.get('open') === '1';
   const sort = sp.get('sort') || '';
   const [meta, setMeta] = useState(null);
-  const [data, setData] = useState({ items: [], total: 0 });
+  const [data, setData] = useState({ items: [], total: 0, pins: [] });
+  const [moreBusy, setMoreBusy] = useState(false);
+  const [nearBusy, setNearBusy] = useState(false);
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
   const [shown, setShown] = useState(PAGE);
@@ -103,14 +133,39 @@ export default function Explore() {
 
   useEffect(() => { api.get('/meta').then(setMeta).catch(() => {}); }, []);
 
+  const baseParams = { q, category: cats.join(','), city, open, sort: near && !sort ? 'distance' : sort, lang };
+  if (pos) Object.assign(baseParams, { lat: pos.lat, lng: pos.lng });
+  if (near && pos) baseParams.radius = 5;
+
+  const loadMore = async () => {
+    setMoreBusy(true);
+    try {
+      const d = await api.get('/places' + qs({ ...baseParams, limit: PAGE, offset: data.items.length }));
+      setData((x) => ({ ...x, items: [...x.items, ...d.items] }));
+      setShown((s) => s + PAGE);
+    } finally { setMoreBusy(false); }
+  };
+
+  // Joriy qidiruv/filtr bo'yicha foydalanuvchiga eng yaqin joyga yo'l
+  const routeNearest = () => {
+    if (!navigator.geolocation) { alert(t('geo_denied_help')); return; }
+    setNearBusy(true);
+    navigator.geolocation.getCurrentPosition(async (p) => {
+      const me = { lat: p.coords.latitude, lng: p.coords.longitude };
+      setPos(me);
+      try {
+        const d = await api.get('/places' + qs({ ...baseParams, lat: me.lat, lng: me.lng, radius: '', sort: 'distance', limit: 1 }));
+        if (d.items[0]) navigate(`/yol/${d.items[0].slug}`);
+        else alert(t('nothing'));
+      } finally { setNearBusy(false); }
+    }, () => { setNearBusy(false); alert(t('geo_denied_help')); }, { enableHighAccuracy: true, timeout: 15000 });
+  };
+
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setErr('');
-    const params = { q, category: cats.join(','), city, open, sort: near && !sort ? 'distance' : sort, limit: 3000, lang };
-    if (pos) Object.assign(params, { lat: pos.lat, lng: pos.lng });
-    if (near && pos) params.radius = 5;
-    api.get('/places' + qs(params))
+    api.get('/places' + qs({ ...baseParams, limit: PAGE, pins: 1 }))
       .then((d) => { if (alive) { setData(d); setShown(PAGE); setFitKey((k) => k + 1); } })
       .catch(() => alive && setErr(t('error')))
       .finally(() => alive && setLoading(false));
@@ -138,7 +193,7 @@ export default function Explore() {
   const hasFilters = q || cats.length || city || open || near;
   const cityList = meta ? Object.entries(meta.cities) : [];
   const focusOnMap = (p) => { setFocus({ ...p, _t: Date.now() }); setView('map'); };
-  const mapPlaces = useMemo(() => items, [items]);
+  const mapPlaces = useMemo(() => fromPins(data.pins), [data.pins]);
 
   return (
     <main className={`explore view-${view}`}>
@@ -154,7 +209,7 @@ export default function Explore() {
           <SearchBox value={q} onSubmit={(v) => update({ q: v })} />
           <div className="chips" role="group" aria-label="Kategoriyalar">
             <button className={`chip ${cats.length === 0 ? 'on' : ''}`} onClick={() => update({ cat: '' })}>{t('all')}</button>
-            {CAT_ORDER.map((c) => (
+            {[...CAT_ORDER].sort((a, b) => cats.includes(b) - cats.includes(a)).map((c) => (
               <button key={c} className={`chip ${cats.includes(c) ? 'on' : ''}`} style={{ '--c': CATS[c].color }} onClick={() => toggleCat(c)} aria-pressed={cats.includes(c)}>
                 <CatIcon cat={c} size={14} /> {pick(CATEGORY_LABELS[c], lang)}
                 {meta?.byCat?.[c] ? <span className="chip-n">{meta.byCat[c]}</span> : null}
@@ -180,21 +235,32 @@ export default function Explore() {
         </div>
         <div className="results-head">
           <span>{loading ? t('loading') : `${data.total.toLocaleString()} ${t('results')}`}</span>
+          {hasFilters && data.total > 0 && (
+            <button className="btn primary small near-btn" onClick={routeNearest} disabled={nearBusy}>
+              <Navigation size={14} /> {nearBusy ? t('route_finding_near') : t('nearest')}
+            </button>
+          )}
           {hasFilters && <button className="link-btn" onClick={() => { setNear(false); setSp(new URLSearchParams(), { replace: true }); }}>✕ {t('all')}</button>}
         </div>
         <div className="results" aria-live="polite">
           {err && <p className="error">{err}</p>}
           {!loading && !items.length && <Empty title={t('nothing')} hint={t('nothing_hint')} icon={<Search size={34} />} />}
-          {items.slice(0, shown).map((p) => <PlaceCard key={p.id} p={p} onHover={setHover} onFocusMap={focusOnMap} />)}
-          {shown < items.length && <button className="btn ghost wide" onClick={() => setShown((s) => s + PAGE)}>{t('show_more')} ({items.length - shown})</button>}
+          {items.map((p) => <PlaceCard key={p.id} p={p} onHover={setHover} onFocusMap={focusOnMap} />)}
+          {items.length < data.total && <button className="btn ghost wide" onClick={loadMore} disabled={moreBusy}>{moreBusy ? t('loading') : `${t('show_more')} (${(data.total - items.length).toLocaleString()})`}</button>}
         </div>
       </aside>
       <section className="map-wrap" aria-label={t('map')}>
         <MapView places={mapPlaces} hoverId={hover} focus={focus} userPos={pos} fitKey={fitKey} />
+        <Legend counts={meta?.byCat} />
+        {hasFilters && data.total > 0 && !loading && (
+          <button className="btn primary near-fab" onClick={routeNearest} disabled={nearBusy}>
+            <Navigation size={16} /> {nearBusy ? t('route_finding_near') : t('nearest')}
+          </button>
+        )}
         {loading && <div className="map-loading"><span className="spinner" /></div>}
       </section>
       <button className="view-toggle" onClick={() => setView((v) => (v === 'map' ? 'list' : 'map'))}>
-        {view === 'map' ? <><List size={18} /> {t('list')} · {data.total}</> : <><MapIcon size={18} /> {t('map')}</>}
+        {view === 'map' ? <><List size={18} /> {t('list')} · {data.total.toLocaleString()}</> : <><MapIcon size={18} /> {t('map')}</>}
       </button>
     </main>
   );

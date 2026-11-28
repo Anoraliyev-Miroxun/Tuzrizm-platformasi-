@@ -173,7 +173,7 @@ export default function Place() {
               {p.rating && <Stars value={p.rating} count={p.reviews} size={16} />}
             </div>
             <div className="actions">
-              <a className="btn primary" href={gUrl} target="_blank" rel="noopener noreferrer"><Navigation size={16} /> {t('route')}</a>
+              <Link className="btn primary" to={`/yol/${p.slug}`}><Navigation size={16} /> {t('directions')}</Link>
               <button className={`btn ${d.me?.favorite ? 'fav-on' : 'ghost'}`} onClick={toggleFav} aria-pressed={!!d.me?.favorite}>
                 <Heart size={16} fill={d.me?.favorite ? 'currentColor' : 'none'} /> {d.me?.favorite ? t('in_fav') : t('add_fav')}
               </button>
@@ -195,13 +195,13 @@ export default function Place() {
 
           <section className="card nearby">
             <h2>{t('nearby')}</h2>
-            {[['restaurant', 'nearby_restaurants'], ['hotel', 'nearby_hotels'], ['other', 'nearby_other']].map(([k, label]) => d.nearby[k]?.length > 0 && (
+            {[['restaurant', 'nearby_restaurants'], ['hotel', 'nearby_hotels'], ['other', 'nearby_other'], ['services', 'nearby_services']].map(([k, label]) => d.nearby[k]?.length > 0 && (
               <div key={k} className="nearby-group">
                 <h3>{t(label)}</h3>
                 <div className="hscroll">{d.nearby[k].map((x) => <PlaceCard key={x.id} p={x} compact />)}</div>
               </div>
             ))}
-            {!d.nearby.restaurant.length && !d.nearby.hotel.length && !d.nearby.other.length && <p className="muted">—</p>}
+            {!Object.values(d.nearby).some((g) => g?.length) && <p className="muted">—</p>}
           </section>
 
           <section className="card" id="reviews">

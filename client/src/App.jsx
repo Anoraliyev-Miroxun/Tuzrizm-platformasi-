@@ -12,6 +12,7 @@ const Trip = lazy(() => import('./pages/Trip.jsx'));
 const Auth = lazy(() => import('./pages/Auth.jsx'));
 const InfoPage = lazy(() => import('./pages/Info.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
+const RoutePage = lazy(() => import('./pages/Route.jsx'));
 
 const readLang = () => {
   try {
@@ -124,6 +125,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Explore />} />
               <Route path="/joy/:slug" element={<Place />} />
+              <Route path="/yol/:slug" element={<RoutePage />} />
               <Route path="/sevimlilar" element={<Favorites />} />
               <Route path="/sayohat" element={<Trip />} />
               <Route path="/foydali" element={<InfoPage />} />
