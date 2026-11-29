@@ -40,6 +40,8 @@ app.use(helmet({
   },
   crossOriginEmbedderPolicy: false,
   strictTransportSecurity: false,
+  // OSM tile serverlari Referer'siz so'rovlarni bloklaydi
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 }));
 app.use(compression());
 app.use(express.json({ limit: '1mb' }));

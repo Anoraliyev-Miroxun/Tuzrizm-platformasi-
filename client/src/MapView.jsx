@@ -56,7 +56,7 @@ export default function MapView({ places = [], hoverId, focus, userPos, userAcc,
     }).setView(center || [41.0, 64.5], zoom);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
+      maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
     }).addTo(m);
     layer.current = single ? L.layerGroup().addTo(m) : L.markerClusterGroup({
