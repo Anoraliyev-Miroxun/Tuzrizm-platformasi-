@@ -18,9 +18,9 @@
   "address": "Registon maydoni",
   "hours": "1-7 08:00-20:00",
   "price": {
-   "uz": "Xorijliklar uchun ~65 000 so'm, O'zbekiston fuqarolari uchun arzonroq",
-   "en": "~65,000 UZS for foreigners, reduced for citizens",
-   "from": 65000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -90,9 +90,9 @@
   "address": "Ak Saray Street",
   "hours": "1-7 08:00-20:00",
   "price": {
-   "uz": "~50 000 so'm (xorijliklar)",
-   "en": "~50,000 UZS (foreigners)",
-   "from": 50000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -160,9 +160,9 @@
   "address": "",
   "hours": "1-7 07:00-19:00",
   "price": {
-   "uz": "~40 000 so'm (xorijliklar)",
-   "en": "~40,000 UZS (foreigners)",
-   "from": 40000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -224,9 +224,9 @@
   "address": "",
   "hours": "1-7 08:00-19:00",
   "price": {
-   "uz": "~40 000 so'm (xorijliklar)",
-   "en": "~40,000 UZS (foreigners)",
-   "from": 40000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -293,9 +293,9 @@
   "address": "M37",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "~40 000 so'm (xorijliklar)",
-   "en": "~40,000 UZS (foreigners)",
-   "from": 40000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -363,9 +363,9 @@
   "address": "Islom Karimov ko'chasi",
   "hours": "1-7 06:00-19:00",
   "price": {
-   "uz": "Kirish bepul",
-   "en": "Free entry",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "card",
@@ -420,9 +420,9 @@
   "address": "",
   "hours": "1-7 10:00-23:00",
   "price": {
-   "uz": "Majmua hududiga kirish odatda bepul, shoular alohida",
-   "en": "Usually free to enter; shows priced separately",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -462,9 +462,9 @@
   "address": "Mirza G'afur ko'chasi, Eski Shahar",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "~50 000 so'm (xorijliklar)",
-   "en": "~50,000 UZS (foreigners)",
-   "from": 50000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -532,9 +532,9 @@
   "address": "",
   "hours": "1-7 08:00-20:00",
   "price": {
-   "uz": "Maydon bepul, masjidga ~20 000 so'm",
-   "en": "Square free, mosque ~20,000 UZS",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -601,9 +601,9 @@
   "address": "Eski Shahar",
   "hours": "24/7",
   "price": {
-   "uz": "Bepul",
-   "en": "Free",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "cafe",
@@ -671,9 +671,9 @@
   "address": "Havzi Bodom ko'chasi",
   "hours": "1-7 08:00-19:00",
   "price": {
-   "uz": "~20 000 so'm",
-   "en": "~20,000 UZS",
-   "from": 20000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo",
@@ -739,9 +739,9 @@
   "address": "Chor Minor ko'chasi, 90, Eski Shahar",
   "hours": "1-7 09:00-19:00",
   "price": {
-   "uz": "Tashqaridan bepul, tomga chiqish ~10 000 so'm",
-   "en": "Free outside, rooftop ~10,000 UZS",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "souvenir",
@@ -807,9 +807,9 @@
   "address": "",
   "hours": "1-7 09:00-17:00",
   "price": {
-   "uz": "~40 000 so'm (xorijliklar)",
-   "en": "~40,000 UZS (foreigners)",
-   "from": 40000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -853,9 +853,9 @@
   "address": "M. Bobojonov ko'chasi",
   "hours": "1-7 08:00-19:00",
   "price": {
-   "uz": "Yagona chipta ~150 000 so'm (xorijliklar)",
-   "en": "Combined ticket ~150,000 UZS (foreigners)",
-   "from": 150000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -926,9 +926,9 @@
   "address": "Palvon Qori ko'chasi",
   "hours": "24/7",
   "price": {
-   "uz": "Ichan Qal'a chiptasiga kiritilgan",
-   "en": "Included in Itchan Kala ticket",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo"
@@ -969,9 +969,9 @@
   "address": "Buxoro ko'chasi",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "Minoraga chiqish ~30 000 so'm",
-   "en": "Climb ~30,000 UZS",
-   "from": 30000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo"
@@ -1012,9 +1012,9 @@
   "address": "Тарагая Баходира улица",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "~30 000 so'm",
-   "en": "~30,000 UZS",
-   "from": 30000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo",
@@ -1069,9 +1069,9 @@
   "address": "Mustaqillik shoh ko'chasi",
   "hours": "24/7",
   "price": {
-   "uz": "Bepul",
-   "en": "Free",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo",
@@ -1120,9 +1120,9 @@
   "address": "Amir Temur shoh ko'chasi, 13",
   "hours": "2-7 10:00-17:00",
   "price": {
-   "uz": "~25 000 so'm (xorijliklar)",
-   "en": "~25,000 UZS (foreigners)",
-   "from": 25000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -1173,9 +1173,9 @@
   "address": "Sharof Rashidov ko'chasi, 3",
   "hours": "2-7 10:00-17:00",
   "price": {
-   "uz": "~25 000 so'm (xorijliklar)",
-   "en": "~25,000 UZS (foreigners)",
-   "from": 25000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -1236,9 +1236,9 @@
   "address": "Rakatboshi ko'chasi, 15/a",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "~25 000 so'm (xorijliklar)",
-   "en": "~25,000 UZS (foreigners)",
-   "from": 25000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -1281,9 +1281,9 @@
   "address": "Zarqaynar ko'cha, Eski Shahar",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "Hudud bepul, kutubxona-muzey pullik",
-   "en": "Grounds free, library museum paid",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -1351,9 +1351,9 @@
   "address": "Mannon Uyg'ur ko'cha",
   "hours": "1-7 05:00-19:00",
   "price": {
-   "uz": "Kirish bepul",
-   "en": "Free entry",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "atm",
@@ -1415,9 +1415,9 @@
   "address": "Navoiy shoh ko'chasi, 46",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "Bepul / xayriya",
-   "en": "Free / donation",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo",
@@ -1465,9 +1465,9 @@
   "address": "",
   "hours": "1-7 05:00-22:00",
   "price": {
-   "uz": "Bepul",
-   "en": "Free",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "prayer",
@@ -1503,9 +1503,9 @@
   "address": "",
   "hours": "1-7 10:00-19:00",
   "price": {
-   "uz": "Chiptalar ~50 000 – 300 000 so'm (spektaklga qarab)",
-   "en": "Tickets ~50,000–300,000 UZS depending on show",
-   "from": 50000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "cloakroom",
@@ -1543,9 +1543,9 @@
   "address": "Paxtakor ko'chasi",
   "hours": "2-7 12:00-21:00",
   "price": {
-   "uz": "Chiptalar ~60 000 so'mdan",
-   "en": "Tickets from ~60,000 UZS",
-   "from": 60000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "cloakroom",
@@ -1588,9 +1588,9 @@
   "address": "Amir Temur shoh ko'chasi, 109",
   "hours": "1-7 10:00-21:00",
   "price": {
-   "uz": "Kuzatuv maydonchasi ~100 000 so'm (xorijliklar), pasport kerak",
-   "en": "Observation deck ~100,000 UZS (foreigners), passport required",
-   "from": 100000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "cafe",
@@ -1646,9 +1646,9 @@
   "address": "",
   "hours": "1-7 05:00-24:00",
   "price": {
-   "uz": "Yo'l haqi ~2 000 so'm (QR/karta)",
-   "en": "Fare ~2,000 UZS (QR/card)",
-   "from": 2000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "card",
@@ -1683,9 +1683,9 @@
   "address": "",
   "hours": "24/7",
   "price": {
-   "uz": "Bepul",
-   "en": "Free",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "cafe",
@@ -1723,9 +1723,9 @@
   "address": "Botir Zokirov ko'chasi, 7",
   "hours": "1-7 10:00-22:00",
   "price": {
-   "uz": "Kirish bepul",
-   "en": "Free entry",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -1766,9 +1766,9 @@
   "address": "Bobur ko'chasi, 174",
   "hours": "1-7 10:00-23:00",
   "price": {
-   "uz": "Kirish bepul, attraksionlar alohida",
-   "en": "Free entry; rides paid separately",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -1807,9 +1807,9 @@
   "address": "Bogishamol ko'chasi, 232A",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "Kattalar ~25 000 so'm",
-   "en": "Adults ~25,000 UZS",
-   "from": 25000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -1846,9 +1846,9 @@
   "address": "",
   "hours": "1-7 08:00-19:00",
   "price": {
-   "uz": "~15 000 so'm",
-   "en": "~15,000 UZS",
-   "from": 15000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -1884,9 +1884,9 @@
   "address": "",
   "hours": "1-7 09:00-19:00",
   "price": {
-   "uz": "~15 000 so'm",
-   "en": "~15,000 UZS",
-   "from": 15000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "photo",
@@ -1921,9 +1921,9 @@
   "address": "Jipek jolı kóshesi, 5/2",
   "hours": "1-6 09:00-17:00",
   "price": {
-   "uz": "~40 000 so'm (xorijliklar), foto alohida",
-   "en": "~40,000 UZS (foreigners), photo extra",
-   "from": 40000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -1984,9 +1984,9 @@
   "address": "Istiqlol ko'chasi, 2",
   "hours": "1-7 09:00-18:00",
   "price": {
-   "uz": "~30 000 so'm",
-   "en": "~30,000 UZS",
-   "from": 30000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "guide",
@@ -2048,9 +2048,9 @@
   "address": "",
   "hours": "24/7",
   "price": {
-   "uz": "Kanat yo'li ~50 000 so'mdan",
-   "en": "Chairlift from ~50,000 UZS",
-   "from": 50000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -2106,9 +2106,9 @@
   "address": "4Р6 - Amirsoy ko'chasi",
   "hours": "1-7 09:00-17:00",
   "price": {
-   "uz": "Gondola / ski-pass ~200 000 so'mdan",
-   "en": "Gondola / ski pass from ~200,000 UZS",
-   "from": 200000
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",
@@ -2147,9 +2147,9 @@
   "address": "",
   "hours": "24/7",
   "price": {
-   "uz": "Plyajlarga kirish dam olish maskaniga qarab",
-   "en": "Beach access depends on resort",
-   "from": 0
+   "uz": "",
+   "en": "",
+   "from": null
   },
   "services": [
    "parking",

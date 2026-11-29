@@ -227,7 +227,7 @@ export default function Explore() {
           </div>
           {showFilters && (
             <div className="sortbar">
-              {[['', 'sort_relevance'], ['distance', 'sort_distance'], ['rating', 'sort_rating'], ['price', 'sort_price']].map(([v, k]) => (
+              {[['', 'sort_relevance'], ['distance', 'sort_distance'], ['rating', 'sort_rating']].map(([v, k]) => (
                 <button key={k} className={`seg ${sort === v ? 'on' : ''}`} disabled={v === 'distance' && !pos} onClick={() => update({ sort: v })}>{t(k)}</button>
               ))}
             </div>
