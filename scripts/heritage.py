@@ -347,7 +347,7 @@ def wikidata_places(existing, get_json, strip_html):
             "aliases": " ".join(sorted({a for v in e["aliases"].values() for a in v})),
             "desc": {"uz": d_uz.strip(), "en": d_en.strip()},
             "lat": round(e["lat"], 6), "lng": round(e["lng"], 6), "address": CITY_UZ[city],
-            "hours": "", "price": {"uz": "", "en": "", "from": None}, "services": ["photo"],
+            "hours": "", "price": {"uz": "", "en": "", "from": None}, "services": [],
             "phone": "", "website": e.get("website") or "",
             "extra": {"tags": " ".join(filter(None, [t_uz, "madaniy meros" if listed else "", "obida"]))},
             "photos": photos, "source": "wikidata", "source_url": url, "featured": False,
@@ -555,6 +555,8 @@ def osm_all_places(existing):
                     dup["phone"] = t.get("phone") or t.get("contact:phone")
                 if not dup.get("website") and (t.get("website") or t.get("contact:website")):
                     dup["website"] = t.get("website") or t.get("contact:website")
+                if not dup.get("services"):
+                    dup["services"] = osm_services(t)
             merge_into(dup, names, [], "", "", "")
             merged += 1
             continue
