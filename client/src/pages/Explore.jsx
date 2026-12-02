@@ -5,6 +5,7 @@ import { api, qs } from '../api.js';
 import { CATEGORY_LABELS, pick, useI18n } from '../i18n.js';
 import MapView, { fromPins } from '../MapView.jsx';
 import { CAT_ORDER, CATS, CatIcon, Empty, PlaceCard } from '../ui.jsx';
+import Welcome, { CityChips, QuickActions } from '../Welcome.jsx';
 
 const PAGE = 30;
 
@@ -126,6 +127,10 @@ export default function Explore() {
   const [view, setView] = useState('map'); // mobil uchun
   const [fitKey, setFitKey] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
+  const [welcome, setWelcome] = useState(() => {
+    try { return !localStorage.getItem('welcomed') && !window.location.search; } catch { return false; }
+  });
+  const closeWelcome = () => { setWelcome(false); try { localStorage.setItem('welcomed', '1'); } catch { /* */ } };
 
   const update = (patch) => {
     const n = new URLSearchParams(sp);
@@ -205,6 +210,13 @@ export default function Explore() {
     );
   };
 
+  // Tezkor tugmalar: kategoriya to'plami, shahar yoki "yaqinimda"
+  const quickPick = (p) => {
+    if (p.near) { if (!near) locate(); return; }
+    if (p.city) update({ city: p.city });
+    else update({ cat: p.cat, q: '' });
+  };
+
   const items = data.items;
   const hasFilters = q || cats.length || city || open || near;
   const cityList = meta ? Object.entries(meta.cities) : [];
@@ -218,6 +230,8 @@ export default function Explore() {
           <section className="hero">
             <h1>{t('hero_title')}</h1>
             <p>{t('hero_sub')}</p>
+            <QuickActions onPick={quickPick} />
+            <CityChips onPick={quickPick} />
             {meta && <p className="hero-stat"><b>{meta.total.toLocaleString()}</b> {t('places_count')} · {Object.keys(meta.cities).length} {t('regions')}</p>}
           </section>
         )}
@@ -275,6 +289,7 @@ export default function Explore() {
         )}
         {pinsLoading && <div className="map-loading"><span className="spinner" /></div>}
       </section>
+      {welcome && <Welcome onClose={closeWelcome} onPick={quickPick} />}
       <button className="view-toggle" onClick={() => setView((v) => (v === 'map' ? 'list' : 'map'))}>
         {view === 'map' ? <><List size={18} /> {t('list')} · {data.total.toLocaleString()}</> : <><MapIcon size={18} /> {t('map')}</>}
       </button>

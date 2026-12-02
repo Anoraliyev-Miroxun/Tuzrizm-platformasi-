@@ -104,14 +104,17 @@ export default function MapView({ places = [], hoverId, focus, userPos, userAcc,
       const mk = L.marker([p.lat, p.lng], { icon: catIcon(p.category, false, p.featured), title: p.name ? pick(p.name, lang) : '', riseOnHover: true });
       if (!single && p.lazy) {
         // Ma'lumot faqat bosilganda so'raladi — xarita tez yuklanadi
+        // Bitta element: popup.update() funksiyani qayta chaqirganda yangi so'rov ketmaydi
+        let el = null;
         mk.bindPopup(() => {
-          const el = document.createElement('div');
+          if (el) return el;
+          el = document.createElement('div');
           el.className = 'pop';
           el.innerHTML = '<div class="pop-b pop-wait"><span class="spinner sm"></span></div>';
           api.get(`/pin/${p.id}?lang=${lang}`).then((b) => {
             el.innerHTML = popupInner(b, lang, t);
             mk.getPopup()?.update();
-          }).catch(() => { el.innerHTML = `<div class="pop-b">${esc(t('error'))}</div>`; });
+          }).catch(() => { el.innerHTML = `<div class="pop-b">${esc(t('error'))}</div>`; el = null; });
           return el;
         }, { maxWidth: 260, minWidth: 220 });
       } else if (!single) {

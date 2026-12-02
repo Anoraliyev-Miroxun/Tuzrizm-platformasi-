@@ -148,14 +148,14 @@ export function loadPlaces() {
 export const allPlaces = () => cache || loadPlaces();
 export const invalidate = () => { cache = null; };
 
-function tokenScore(q, set, weight) {
+function tokenScore(q, set, weight, fuzzy = true) {
   let best = 0;
   for (const t of set) {
     let s = 0;
     if (t === q) s = 3;
     else if (t.startsWith(q) && q.length >= 2) s = 2.4;
     else if (q.length >= 4 && t.includes(q)) s = 1.8;
-    else if (q.length >= 4) {
+    else if (fuzzy && q.length >= 4) {
       const max = q.length >= 7 ? 2 : q.length >= 5 ? 2 : 1;
       if (lev(q, t, max) <= max) s = 1.4;
     }
@@ -174,7 +174,7 @@ function scoreDetail(p, qTokens, qNorm) {
   let total = 0;
   let weakest = Infinity;
   for (const q of qTokens) {
-    const s = Math.max(tokenScore(q, p._name, 1.6), tokenScore(q, p._meta, 0.9), tokenScore(q, p._desc, 0.35));
+    const s = Math.max(tokenScore(q, p._name, 1.6), tokenScore(q, p._meta, 0.9), tokenScore(q, p._desc, 0.35, false));
     if (s === 0) return { s: 0, strong: false }; // har bir so'z biror joyda topilishi shart
     total += s;
     if (s < weakest) weakest = s;
