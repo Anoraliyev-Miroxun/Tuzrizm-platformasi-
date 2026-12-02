@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { useNavigate } from 'react-router-dom';
+import { api } from './api.js';
 import { CATEGORY_LABELS, pick, useI18n } from './i18n.js';
 import { CATS, CatIcon } from './ui.jsx';
 
@@ -27,11 +28,20 @@ function catIcon(cat, active, featured) {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Server tartibi (server/src/places.js CATEGORIES) bilan bir xil bo'lishi shart
 export const CAT_KEYS = ['heritage', 'museum', 'attraction', 'park', 'zoo', 'entertainment', 'theater', 'cinema', 'restaurant', 'cafe', 'hotel', 'mall', 'market', 'shop', 'transport', 'services'];
-// Server /places?pins=1 ixcham formatini xarita obyektlariga aylantirish
-export const fromPins = (pins = []) => pins.map(([id, slug, lat, lng, c, name, featured, photo]) => ({
-  id, slug, lat, lng, category: CAT_KEYS[c], name: { uz: name, ru: name, en: name }, featured: !!featured, photo: photo || null,
+// Server /places?pins=1 ixcham formatini xarita obyektlariga aylantirish. Nom/rasm popup ochilganda yuklanadi
+export const fromPins = (pins = []) => pins.map(([id, lat, lng, c, featured]) => ({
+  id, lat, lng, category: CAT_KEYS[c], featured: !!featured, lazy: true,
 }));
+
+function popupInner(p, lang, t) {
+  const img = p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy"/>` : '';
+  return `${img}<div class="pop-b"><span class="pop-cat" style="--c:${CATS[p.category]?.color}">${esc(pick(CATEGORY_LABELS[p.category], lang))}</span>
+    <strong>${esc(pick(p.name, lang))}</strong>${p.address ? `<span class="pop-addr">${esc(p.address)}</span>` : ''}
+    <div class="pop-actions"><a href="/joy/${esc(p.slug)}" data-slug="${esc(p.slug)}" class="pop-link">${esc(t('details'))} →</a>
+    <a href="/yol/${esc(p.slug)}" data-route="${esc(p.slug)}" class="pop-route">${esc(t('directions'))}</a></div></div>`;
+}
 
 export default function MapView({ places = [], hoverId, focus, userPos, userAcc, fitKey, polyline, routeLine, zoom = 6, center, className = '', single, onRoute }) {
   const el = useRef(null);
@@ -55,10 +65,19 @@ export default function MapView({ places = [], hoverId, focus, userPos, userAcc,
       scrollWheelZoom: !single, tap: true,
     }).setView(center || [41.0, 64.5], zoom);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    const osmAttr = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: osmAttr,
     }).addTo(m);
+    // OSM serveri bloklasa yoki ishlamasa — CARTO xaritasiga o'tamiz
+    let fails = 0;
+    tiles.on('tileerror', () => {
+      if (++fails !== 4) return;
+      tiles.remove();
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19, subdomains: 'abcd', attribution: `${osmAttr} &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`,
+      }).addTo(m);
+    });
     layer.current = single ? L.layerGroup().addTo(m) : L.markerClusterGroup({
       showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true, chunkedLoading: true,
       iconCreateFunction: (c) => L.divIcon({ html: `<div class="mk-cluster">${c.getChildCount()}</div>`, className: '', iconSize: [40, 40] }),
@@ -82,13 +101,21 @@ export default function MapView({ places = [], hoverId, focus, userPos, userAcc,
     lg.clearLayers();
     markers.current.clear();
     const list = places.map((p) => {
-      const mk = L.marker([p.lat, p.lng], { icon: catIcon(p.category, false, p.featured), title: pick(p.name, lang), riseOnHover: true });
-      if (!single) {
-        const img = p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy"/>` : '';
-        mk.bindPopup(`<div class="pop">${img}<div class="pop-b"><span class="pop-cat" style="--c:${CATS[p.category]?.color}">${esc(pick(CATEGORY_LABELS[p.category], lang))}</span>
-          <strong>${esc(pick(p.name, lang))}</strong>${p.address ? `<span class="pop-addr">${esc(p.address)}</span>` : ''}
-          <div class="pop-actions"><a href="/joy/${esc(p.slug)}" data-slug="${esc(p.slug)}" class="pop-link">${esc(t('details'))} →</a>
-          <a href="/yol/${esc(p.slug)}" data-route="${esc(p.slug)}" class="pop-route">${esc(t('directions'))}</a></div></div></div>`, { maxWidth: 260, minWidth: 220 });
+      const mk = L.marker([p.lat, p.lng], { icon: catIcon(p.category, false, p.featured), title: p.name ? pick(p.name, lang) : '', riseOnHover: true });
+      if (!single && p.lazy) {
+        // Ma'lumot faqat bosilganda so'raladi — xarita tez yuklanadi
+        mk.bindPopup(() => {
+          const el = document.createElement('div');
+          el.className = 'pop';
+          el.innerHTML = '<div class="pop-b pop-wait"><span class="spinner sm"></span></div>';
+          api.get(`/pin/${p.id}?lang=${lang}`).then((b) => {
+            el.innerHTML = popupInner(b, lang, t);
+            mk.getPopup()?.update();
+          }).catch(() => { el.innerHTML = `<div class="pop-b">${esc(t('error'))}</div>`; });
+          return el;
+        }, { maxWidth: 260, minWidth: 220 });
+      } else if (!single) {
+        mk.bindPopup(`<div class="pop">${popupInner(p, lang, t)}</div>`, { maxWidth: 260, minWidth: 220 });
       }
       markers.current.set(p.id, mk);
       return mk;

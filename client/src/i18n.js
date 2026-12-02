@@ -1,6 +1,23 @@
 import { createContext, useContext } from 'react';
 
-export const LANGS = { uz: "O'zbek", ru: 'Русский', en: 'English' };
+import ar from './locales/ar.js';
+import de from './locales/de.js';
+import fr from './locales/fr.js';
+import ja from './locales/ja.js';
+import ko from './locales/ko.js';
+import tr from './locales/tr.js';
+import zh from './locales/zh.js';
+
+// Sayyohlar ko'p keladigan mamlakatlar tillari
+export const LANGS = {
+  uz: "O'zbekcha", ru: 'Русский', en: 'English', tr: 'Türkçe', de: 'Deutsch', fr: 'Français',
+  zh: '中文', ko: '한국어', ja: '日本語', ar: 'العربية',
+};
+export const RTL = new Set(['ar']);
+const EXTRA = { tr, de, fr, zh, ko, ja, ar };
+// Sana/son formatlari uchun brauzer locale'i
+export const LOCALE = { uz: 'ru-RU', ru: 'ru-RU', en: 'en-GB', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', zh: 'zh-CN', ko: 'ko-KR', ja: 'ja-JP', ar: 'ar-u-nu-latn' };
+export const locale = (lang) => LOCALE[lang] || 'en-GB';
 
 const dict = {
   uz: {
@@ -48,6 +65,12 @@ const dict = {
     st_roundabout: "Aylanma yo'lda {n}-chiqishdan chiqing", st_onto: '{s} bo\'ylab', st_continue: "Davom eting",
     geo_denied_help: "Joylashuvga ruxsat berilmadi. Brauzer manzil qatoridagi qulf belgisini bosib, «Joylashuv»ga ruxsat bering.",
     useful_title: "Sayohatchi uchun foydali ma'lumot", lang: 'Til',
+    regions: 'hudud', welcome_title: "Xush kelibsiz!", welcome_sub: "O'zbekiston bo'ylab sayohat uchun bepul xarita va navigator. Tilni tanlang va boshlang.",
+    choose_lang: 'Tilni tanlang', start_explore: 'Boshlash', q_title: 'Nima qidiryapsiz?', q_see: "Nimani ko'rish kerak", q_eat: 'Qayerda ovqatlanish',
+    q_stay: 'Qayerda tunash', q_fun: "Dam olish va ko'ngilochar", q_shop: 'Xarid va bozorlar', q_near: 'Yaqinimdagi joylar', popular_cities: 'Mashhur shaharlar',
+    skip: "O'tkazib yuborish", clear: 'Tozalash', categories: 'Kategoriyalar', menu: 'Menyu',
+    err_name: "Ism 2–60 belgidan iborat bo'lsin", err_email: "Email noto'g'ri", err_password: "Parol kamida 8 belgi bo'lsin",
+    err_exists: "Bu email bilan ro'yxatdan o'tilgan", err_invalid: "Email yoki parol noto'g'ri", err_many: "Juda ko'p urinish. Birozdan keyin qayta urining.",
   },
   ru: {
     brand_tag: 'Путеводитель по Узбекистану',
@@ -93,6 +116,12 @@ const dict = {
     st_straight: 'Прямо', st_uturn: 'Развернитесь', st_roundabout: 'На круге — {n}-й съезд', st_onto: 'по {s}', st_continue: 'Продолжайте',
     geo_denied_help: 'Доступ к геолокации запрещён. Нажмите на значок замка в адресной строке и разрешите «Местоположение».',
     useful_title: 'Полезная информация для путешественника', lang: 'Язык',
+    regions: 'регионов', welcome_title: 'Добро пожаловать!', welcome_sub: 'Бесплатная карта и навигатор для путешествий по Узбекистану. Выберите язык и начните.',
+    choose_lang: 'Выберите язык', start_explore: 'Начать', q_title: 'Что вы ищете?', q_see: 'Что посмотреть', q_eat: 'Где поесть',
+    q_stay: 'Где остановиться', q_fun: 'Отдых и развлечения', q_shop: 'Покупки и базары', q_near: 'Места рядом', popular_cities: 'Популярные города',
+    skip: 'Пропустить', clear: 'Очистить', categories: 'Категории', menu: 'Меню',
+    err_name: 'Имя должно содержать 2–60 символов', err_email: 'Неверный email', err_password: 'Пароль — минимум 8 символов',
+    err_exists: 'Этот email уже зарегистрирован', err_invalid: 'Неверный email или пароль', err_many: 'Слишком много попыток. Попробуйте позже.',
   },
   en: {
     brand_tag: 'Your travel guide to Uzbekistan',
@@ -138,6 +167,12 @@ const dict = {
     st_straight: 'Go straight', st_uturn: 'Make a U-turn', st_roundabout: 'At the roundabout take exit {n}', st_onto: 'onto {s}', st_continue: 'Continue',
     geo_denied_help: 'Location access was denied. Click the lock icon in the address bar and allow “Location”.',
     useful_title: 'Useful information for travellers', lang: 'Language',
+    regions: 'regions', welcome_title: 'Welcome!', welcome_sub: 'A free map and navigator for travelling around Uzbekistan. Choose your language to get started.',
+    choose_lang: 'Choose your language', start_explore: 'Get started', q_title: 'What are you looking for?', q_see: 'What to see', q_eat: 'Where to eat',
+    q_stay: 'Where to stay', q_fun: 'Fun & leisure', q_shop: 'Shopping & bazaars', q_near: 'Places near me', popular_cities: 'Popular cities',
+    skip: 'Skip', clear: 'Clear', categories: 'Categories', menu: 'Menu',
+    err_name: 'Name must be 2–60 characters', err_email: 'Invalid email', err_password: 'Password must be at least 8 characters',
+    err_exists: 'This email is already registered', err_invalid: 'Wrong email or password', err_many: 'Too many attempts. Please try again later.',
   },
 };
 
@@ -180,7 +215,17 @@ export const SERVICE_LABELS = {
   ac: { uz: 'Konditsioner', ru: 'Кондиционер', en: 'Air conditioning' },
 };
 
+// Qo'shimcha tillarni umumiy lug'atlarga qo'shish
+for (const [l, loc] of Object.entries(EXTRA)) {
+  dict[l] = loc.t;
+  for (const [c, v] of Object.entries(loc.cats || {})) if (CATEGORY_LABELS[c]) CATEGORY_LABELS[c][l] = v;
+  for (const [c, v] of Object.entries(loc.services || {})) if (SERVICE_LABELS[c]) SERVICE_LABELS[c][l] = v;
+}
+export const INFO_EXTRA = Object.fromEntries(Object.entries(EXTRA).map(([l, loc]) => [l, loc.info]));
+
 export const I18nCtx = createContext({ lang: 'uz', t: (k) => k, setLang: () => {} });
 export const useI18n = () => useContext(I18nCtx);
-export const makeT = (lang) => (key) => dict[lang]?.[key] ?? dict.uz[key] ?? key;
-export const pick = (obj, lang) => (obj ? obj[lang] || obj.uz || obj.en || '' : '');
+// Tarjima yo'q bo'lsa: o'zbek/rus uchun o'zbekcha, boshqa tillar uchun inglizcha
+export const makeT = (lang) => (key) => dict[lang]?.[key] ?? (lang === 'uz' || lang === 'ru' ? dict.uz[key] : dict.en[key]) ?? dict.uz[key] ?? key;
+// Ma'lumotlardagi matn (nom, tavsif): faqat uz/ru/en bor — boshqa tillarda inglizchasi
+export const pick = (obj, lang) => (obj ? obj[lang] || (lang === 'uz' ? obj.uz || obj.en : obj.en || obj.uz) || obj.ru || '' : '');

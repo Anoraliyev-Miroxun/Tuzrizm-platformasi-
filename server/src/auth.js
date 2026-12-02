@@ -52,7 +52,7 @@ export function register(req, res) {
     return res.status(409).json({ error: 'exists', message: "Bu email bilan ro'yxatdan o'tilgan" });
   const isFirst = db.prepare('SELECT COUNT(*) c FROM users').get().c === 0;
   const role = ADMIN_EMAILS.includes(email) || (isFirst && process.env.NODE_ENV !== 'production') ? 'admin' : 'user';
-  const lang = ['uz', 'ru', 'en'].includes(req.body?.lang) ? req.body.lang : 'uz';
+  const lang = ['uz', 'ru', 'en', 'tr', 'de', 'fr', 'zh', 'ko', 'ja', 'ar'].includes(req.body?.lang) ? req.body.lang : 'uz';
   const info = db.prepare('INSERT INTO users (name, email, password_hash, role, lang) VALUES (?,?,?,?,?)')
     .run(name, email, bcrypt.hashSync(password, 11), role, lang);
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);

@@ -193,7 +193,7 @@ export function brief(p, lang = 'uz', origin) {
     lat: p.lat, lng: p.lng, address: p.address, rating: p.rating, reviews: p.reviews,
     priceFrom: p.price.from, photo: p.photos[0]?.src || null, featured: p.featured, hidden: p.hidden || undefined, source: p.source,
     open: st.state, cuisine: p.extra?.cuisine || null, stars: p.extra?.stars || null,
-    short: (p.desc[lang === 'en' ? 'en' : 'uz'] || p.desc.uz || p.desc.en || '').slice(0, 140),
+    short: ((lang === 'uz' ? p.desc.uz || p.desc.en : p.desc.en || p.desc.uz) || '').slice(0, 140),
   };
   if (origin) o.distance = Math.round(haversine(origin, p) * 100) / 100;
   return o;
@@ -231,12 +231,12 @@ export function search({ q = '', category, city, open, lat, lng, radius, sort, l
 
   const total = scored.length;
   const off = Math.max(Number(offset) || 0, 0);
-  const res = { total, items: scored.slice(off, off + Math.min(Number(limit) || 200, 500)).map((x) => brief(x.p, lang, origin)) };
-  // Xarita uchun ixcham ro'yxat: [id, slug, lat, lng, kategoriya, nom, tavsiya, rasm]
+  const lim = String(limit) === '0' ? 0 : Math.min(Number(limit) || 200, 500);
+  const res = { total, items: scored.slice(off, off + lim).map((x) => brief(x.p, lang, origin)) };
+  // Xarita uchun juda ixcham ro'yxat: [id, lat, lng, kategoriya, tavsiya]. Nom va rasm popup ochilganda /pin/:id dan olinadi
   if (pins) {
-    const l = lang === 'ru' || lang === 'en' ? lang : 'uz';
-    res.pins = scored.map(({ p }) => [p.id, p.slug, Math.round(p.lat * 1e5) / 1e5, Math.round(p.lng * 1e5) / 1e5,
-      CATEGORIES.indexOf(p.category), p.name[l] || p.name.uz, p.featured ? 1 : 0, p.photos[0]?.src || 0]);
+    res.pins = scored.map(({ p }) => [p.id, Math.round(p.lat * 1e5) / 1e5, Math.round(p.lng * 1e5) / 1e5,
+      CATEGORIES.indexOf(p.category), p.featured ? 1 : 0]);
   }
   return res;
 }

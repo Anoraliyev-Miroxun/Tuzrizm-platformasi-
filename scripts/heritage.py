@@ -524,6 +524,15 @@ def osm_kind(t):
     return "", ""
 
 
+_QUOTED = re.compile(r'^\s*["«“„\'](.+?)["»”“\']\s*$')
+
+
+def clean_name(n):
+    """'"Troyka"' -> 'Troyka' (OSM'da ba'zi nomlar butunlay qo'shtirnoqda yozilgan)"""
+    m = _QUOTED.match(n or "")
+    return m.group(1).strip() if m else (n or "").strip()
+
+
 def osm_all_places(existing):
     f = RAW / "osm_all.json"
     if not f.exists():
@@ -590,6 +599,7 @@ def osm_all_places(existing):
             "photos": [], "source": "osm",
             "source_url": f"https://www.openstreetmap.org/{el['type']}/{el['id']}", "featured": False,
         }
+        p["name"] = {k: clean_name(v) for k, v in p["name"].items()}
         out.append(p)
         idx.add(p)
     print(f"OSM: {len(out)} yangi, {merged} mavjudiga qo'shildi, {skipped} o'tkazildi", flush=True)

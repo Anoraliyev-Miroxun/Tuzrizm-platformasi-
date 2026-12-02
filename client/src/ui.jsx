@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { createContext, useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { CATEGORY_LABELS, pick, useI18n } from './i18n.js';
+import { CATEGORY_LABELS, locale, pick, useI18n } from './i18n.js';
 import { fmtMin, openStatus } from './lib/hours.js';
 
 export const CATS = {
@@ -77,7 +77,7 @@ export function Stars({ value, count, size = 14 }) {
 export function useFormat() {
   const { t, lang } = useI18n();
   return {
-    price: (from) => (from === 0 ? t('free') : from ? `${new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ru-RU').format(from)} ${t('som')}${lang === 'ru' || lang === 'en' ? '' : ' ' + t('from')}` : null),
+    price: (from) => (from === 0 ? t('free') : from ? `${new Intl.NumberFormat(locale(lang)).format(from)} ${t('som')}${lang === 'uz' ? ' ' + t('from') : ''}` : null),
     dist: (km) => (km == null ? null : km < 1 ? `${Math.round(km * 1000)} ${t('m')}` : `${km.toFixed(km < 10 ? 1 : 0)} ${t('km')}`),
   };
 }

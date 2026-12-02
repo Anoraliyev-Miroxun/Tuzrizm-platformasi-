@@ -1,8 +1,8 @@
-import { CalendarRange, Compass, Heart, Info, LogOut, Menu, Settings, UserRound, X } from 'lucide-react';
+import { CalendarRange, Compass, Globe, Heart, Info, LogOut, Menu, Settings, UserRound, X } from 'lucide-react';
 import { lazy, Suspense, useContext, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { api } from './api.js';
-import { I18nCtx, LANGS, makeT } from './i18n.js';
+import { I18nCtx, LANGS, makeT, RTL } from './i18n.js';
 import Explore from './pages/Explore.jsx';
 import { AuthCtx } from './ui.jsx';
 
@@ -19,8 +19,12 @@ const readLang = () => {
     const l = localStorage.getItem('lang');
     if (l && LANGS[l]) return l;
   } catch { /* ignore */ }
-  const nav = (navigator.language || 'uz').slice(0, 2);
-  return nav === 'ru' ? 'ru' : nav === 'en' ? 'en' : 'uz';
+  // Brauzer tillari ro'yxatidan birinchi mos kelganini tanlaymiz
+  for (const l of navigator.languages || [navigator.language || 'uz']) {
+    const c = String(l).slice(0, 2).toLowerCase();
+    if (LANGS[c]) return c;
+  }
+  return 'uz';
 };
 
 function Logo() {
@@ -54,7 +58,7 @@ function Header() {
   return (
     <header className="header">
       <Logo />
-      <nav className={`nav ${open ? 'open' : ''}`} aria-label="Asosiy menyu">
+      <nav className={`nav ${open ? 'open' : ''}`} aria-label={t('menu')}>
         {links.map((l) => (
           <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.icon}<span>{l.label}</span></NavLink>
         ))}
@@ -78,7 +82,7 @@ function Header() {
             <Link to="/royxat" className="btn primary hide-sm">{t('register')}</Link>
           </>
         )}
-        <button className="icon-btn burger" onClick={() => setOpen((v) => !v)} aria-label="Menyu" aria-expanded={open}>
+        <button className="icon-btn burger" onClick={() => setOpen((v) => !v)} aria-label={t('menu')} aria-expanded={open}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
@@ -86,13 +90,15 @@ function Header() {
   );
 }
 
-function LangSelect({ lang, setLang }) {
+export function LangSelect({ lang, setLang }) {
+  const { t } = useI18nValue();
   return (
-    <div className="lang-switch" role="group" aria-label="Til">
-      {Object.keys(LANGS).map((l) => (
-        <button key={l} className={l === lang ? 'on' : ''} onClick={() => setLang(l)} aria-pressed={l === lang}>{l.toUpperCase()}</button>
-      ))}
-    </div>
+    <label className="lang-select" title={t('lang')}>
+      <Globe size={16} aria-hidden="true" />
+      <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t('lang')}>
+        {Object.entries(LANGS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+      </select>
+    </label>
   );
 }
 
@@ -109,7 +115,10 @@ export default function App() {
     try { localStorage.setItem('lang', l); } catch { /* ignore */ }
     if (user) api.patch('/auth/me', { lang: l }).catch(() => {});
   };
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
+  }, [lang]);
   useEffect(() => {
     api.get('/auth/me').then((d) => setUser(d.user)).catch(() => {}).finally(() => setLoading(false));
   }, []);

@@ -1,5 +1,5 @@
 import { Banknote, Bus, Info as InfoIcon, Languages, PhoneCall, ShieldCheck, Sun, Wifi } from 'lucide-react';
-import { useI18n } from '../i18n.js';
+import { INFO_EXTRA, useI18n } from '../i18n.js';
 
 const CONTENT = {
   uz: {
@@ -42,7 +42,7 @@ const CONTENT = {
 
 export default function Info() {
   const { t, lang } = useI18n();
-  const c = CONTENT[lang] || CONTENT.uz;
+  const c = CONTENT[lang] || INFO_EXTRA[lang] || CONTENT.en;
   return (
     <main className="page">
       <h1 className="page-title"><InfoIcon size={26} /> {t('useful_title')}</h1>

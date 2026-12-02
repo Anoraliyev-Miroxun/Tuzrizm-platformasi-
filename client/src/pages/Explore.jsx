@@ -55,7 +55,7 @@ function SearchBox({ value, onSubmit }) {
         role="combobox" aria-expanded={open && items.length > 0} aria-controls="suggest-list"
       />
       {text && (
-        <button type="button" className="icon-btn" aria-label="Tozalash" onClick={() => { setText(''); onSubmit(''); setItems([]); }}><X size={16} /></button>
+        <button type="button" className="icon-btn" aria-label={t('clear')} onClick={() => { setText(''); onSubmit(''); setItems([]); }}><X size={16} /></button>
       )}
       <button type="submit" className="btn primary search-go">{t('search')}</button>
       {open && items.length > 0 && (
@@ -110,7 +110,9 @@ export default function Explore() {
   const open = sp.get('open') === '1';
   const sort = sp.get('sort') || '';
   const [meta, setMeta] = useState(null);
-  const [data, setData] = useState({ items: [], total: 0, pins: [] });
+  const [data, setData] = useState({ items: [], total: 0 });
+  const [pins, setPins] = useState([]);
+  const [pinsLoading, setPinsLoading] = useState(true);
   const [moreBusy, setMoreBusy] = useState(false);
   const [nearBusy, setNearBusy] = useState(false);
   const navigate = useNavigate();
@@ -161,17 +163,31 @@ export default function Explore() {
     }, () => { setNearBusy(false); alert(t('geo_denied_help')); }, { enableHighAccuracy: true, timeout: 15000 });
   };
 
+  // Ro'yxat (kichik, tez) va xarita nuqtalari (katta, keshlanadi) alohida so'raladi
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setErr('');
-    api.get('/places' + qs({ ...baseParams, limit: PAGE, pins: 1 }))
-      .then((d) => { if (alive) { setData(d); setShown(PAGE); setFitKey((k) => k + 1); } })
+    api.get('/places' + qs({ ...baseParams, limit: PAGE }))
+      .then((d) => { if (alive) { setData(d); setShown(PAGE); } })
       .catch(() => alive && setErr(t('error')))
       .finally(() => alive && setLoading(false));
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, cats.join(','), city, open, sort, near, pos, lang]);
+
+  useEffect(() => {
+    let alive = true;
+    setPinsLoading(true);
+    const pp = { q, category: cats.join(','), city, open, limit: 0, pins: 1 };
+    if (near && pos) Object.assign(pp, { lat: pos.lat, lng: pos.lng, radius: 5 });
+    api.get('/places' + qs(pp))
+      .then((d) => { if (alive) { setPins(d.pins); setFitKey((k) => k + 1); } })
+      .catch(() => {})
+      .finally(() => alive && setPinsLoading(false));
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, cats.join(','), city, open, near, pos]);
 
   const toggleCat = (c) => {
     const set = new Set(cats);
@@ -193,7 +209,7 @@ export default function Explore() {
   const hasFilters = q || cats.length || city || open || near;
   const cityList = meta ? Object.entries(meta.cities) : [];
   const focusOnMap = (p) => { setFocus({ ...p, _t: Date.now() }); setView('map'); };
-  const mapPlaces = useMemo(() => fromPins(data.pins), [data.pins]);
+  const mapPlaces = useMemo(() => fromPins(pins), [pins]);
 
   return (
     <main className={`explore view-${view}`}>
@@ -202,12 +218,12 @@ export default function Explore() {
           <section className="hero">
             <h1>{t('hero_title')}</h1>
             <p>{t('hero_sub')}</p>
-            {meta && <p className="hero-stat"><b>{meta.total.toLocaleString()}</b> {t('places_count')} · {Object.keys(meta.cities).length} {lang === 'en' ? 'regions' : lang === 'ru' ? 'регионов' : 'hudud'}</p>}
+            {meta && <p className="hero-stat"><b>{meta.total.toLocaleString()}</b> {t('places_count')} · {Object.keys(meta.cities).length} {t('regions')}</p>}
           </section>
         )}
         <div className="side-controls">
           <SearchBox value={q} onSubmit={(v) => update({ q: v })} />
-          <div className="chips" role="group" aria-label="Kategoriyalar">
+          <div className="chips" role="group" aria-label={t('categories')}>
             <button className={`chip ${cats.length === 0 ? 'on' : ''}`} onClick={() => update({ cat: '' })}>{t('all')}</button>
             {[...CAT_ORDER].sort((a, b) => cats.includes(b) - cats.includes(a)).map((c) => (
               <button key={c} className={`chip ${cats.includes(c) ? 'on' : ''}`} style={{ '--c': CATS[c].color }} onClick={() => toggleCat(c)} aria-pressed={cats.includes(c)}>
@@ -219,7 +235,7 @@ export default function Explore() {
           <div className="filters">
             <select value={city} onChange={(e) => update({ city: e.target.value })} aria-label={t('all_cities')}>
               <option value="">{t('all_cities')}</option>
-              {cityList.map(([k, c]) => <option key={k} value={k}>{c[lang] || c.uz}{meta.byCity[k] ? ` (${meta.byCity[k]})` : ''}</option>)}
+              {cityList.map(([k, c]) => <option key={k} value={k}>{pick(c, lang)}{meta.byCity[k] ? ` (${meta.byCity[k]})` : ''}</option>)}
             </select>
             <button className={`toggle ${open ? 'on' : ''}`} onClick={() => update({ open: open ? '' : '1' })} aria-pressed={open}><Clock size={15} /> {t('open_now')}</button>
             <button className={`toggle ${near ? 'on' : ''}`} onClick={locate} aria-pressed={near}><LocateFixed size={15} /> {t('near_me')}</button>
@@ -257,7 +273,7 @@ export default function Explore() {
             <Navigation size={16} /> {nearBusy ? t('route_finding_near') : t('nearest')}
           </button>
         )}
-        {loading && <div className="map-loading"><span className="spinner" /></div>}
+        {pinsLoading && <div className="map-loading"><span className="spinner" /></div>}
       </section>
       <button className="view-toggle" onClick={() => setView((v) => (v === 'map' ? 'list' : 'map'))}>
         {view === 'map' ? <><List size={18} /> {t('list')} · {data.total.toLocaleString()}</> : <><MapIcon size={18} /> {t('map')}</>}

@@ -338,7 +338,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .nav.open { display: flex; }
   .nav-link { padding: 12px 14px; border-radius: var(--r-sm); }
   .nav-mobile-extra { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px 2px; border-top: 1px solid var(--line); margin-top: 6px; }
-  .header-right .lang-switch, .hide-sm { display: none; }
+  .header-right .lang-select, .hide-sm { display: none; }
   .explore { grid-template-columns: 1fr; position: relative; }
   .side { border-right: 0; }
   .explore.view-map .side { display: none; }
@@ -483,3 +483,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .route-chip:hover { background: #2563eb; color: #fff; }
 @media (max-width: 900px) { .near-fab { top: auto; bottom: 78px; } }
 @media (max-width: 900px) { .legend { bottom: 134px; } }
+
+/* Til tanlash (10 til) */
+.lang-select { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--muted); }
+.lang-select select { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; outline: none; }
+/* Arabcha (RTL) — xarita doim chapdan o'ngga */
+.leaflet-container { direction: ltr; }
+.pop-wait { display: flex; justify-content: center; padding: 18px; }

@@ -24,7 +24,13 @@ export default function Auth({ mode }) {
       const d = await api.post(isReg ? '/auth/register' : '/auth/login', { ...form, lang });
       setUser(d.user);
       navigate(from, { replace: true });
-    } catch (ex) { setErr(ex.message); } finally { setBusy(false); }
+    } catch (ex) {
+      // Server xato kodini foydalanuvchi tiliga o'giramiz
+      const code = ex.data?.error;
+      const key = { name: 'err_name', email: 'err_email', password: 'err_password', exists: 'err_exists', invalid: 'err_invalid' }[code]
+        || (ex.status === 429 ? 'err_many' : null);
+      setErr(key ? t(key) : t('error'));
+    } finally { setBusy(false); }
   };
   return (
     <main className="auth-page">

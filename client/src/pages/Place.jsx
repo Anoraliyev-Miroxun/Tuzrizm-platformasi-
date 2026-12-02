@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { CITIES_FALLBACK } from '../cities.js';
-import { pick, SERVICE_LABELS, useI18n } from '../i18n.js';
+import { locale, pick, SERVICE_LABELS, useI18n } from '../i18n.js';
 import { fmtMin, parseHours, tashkentNow } from '../lib/hours.js';
 import MapView from '../MapView.jsx';
 import { CatBadge, Cover, PlaceCard, Stars, useAuth, useFormat, useStatusText } from '../ui.jsx';
@@ -125,10 +125,10 @@ export default function Place() {
 
   const p = d.place;
   const name = pick(p.name, lang);
-  const desc = lang === 'en' ? p.desc.en || p.desc.uz : p.desc.uz || p.desc.en;
-  const price = lang === 'en' ? p.price.en || p.price.uz : p.price.uz || p.price.en;
+  const desc = pick(p.desc, lang);
+  const price = pick(p.price, lang);
   const st = statusText(p.hours);
-  const cityName = CITIES_FALLBACK[p.city]?.[lang] || p.city;
+  const cityName = pick(CITIES_FALLBACK[p.city], lang) || p.city;
   const gUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
   const yUrl = `https://yandex.uz/maps/?rtext=~${p.lat},${p.lng}&rtt=auto`;
   const myReview = user && d.reviews.find((r) => r.user_id === user.id);
@@ -214,7 +214,7 @@ export default function Place() {
                 <li key={r.id}>
                   <div className="rv-head"><span className="avatar sm">{r.name.slice(0, 1).toUpperCase()}</span><b>{r.name}</b>
                     <span className="rv-stars" aria-label={`${r.rating}/5`}>{'★'.repeat(r.rating)}<span className="muted">{'★'.repeat(5 - r.rating)}</span></span>
-                    <span className="muted small">{new Date(r.created_at + 'Z').toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru-RU')}</span></div>
+                    <span className="muted small">{new Date(r.created_at + 'Z').toLocaleDateString(locale(lang))}</span></div>
                   {r.text && <p>{r.text}</p>}
                 </li>
               ))}

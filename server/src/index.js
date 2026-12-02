@@ -30,7 +30,7 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org', 'https://upload.wikimedia.org', 'https://thumb.wikimedia.org'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org', 'https://*.basemaps.cartocdn.com', 'https://upload.wikimedia.org', 'https://thumb.wikimedia.org'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       scriptSrc: ["'self'"],
@@ -57,7 +57,7 @@ api.post('/auth/login', authLimiter, login);
 api.post('/auth/logout', logout);
 api.get('/auth/me', (req, res) => res.json({ user: publicUser(req.user) }));
 api.patch('/auth/me', requireUser, (req, res) => {
-  const lang = ['uz', 'ru', 'en'].includes(req.body?.lang) ? req.body.lang : req.user.lang;
+  const lang = ['uz', 'ru', 'en', 'tr', 'de', 'fr', 'zh', 'ko', 'ja', 'ar'].includes(req.body?.lang) ? req.body.lang : req.user.lang;
   const name = String(req.body?.name || req.user.name).trim().slice(0, 60) || req.user.name;
   db.prepare('UPDATE users SET lang=?, name=? WHERE id=?').run(lang, name, req.user.id);
   res.json({ user: publicUser({ ...req.user, lang, name }) });
@@ -68,10 +68,19 @@ api.get('/meta', (_req, res) => res.json({ categories: CATEGORIES, cities: CITIE
 
 // ---------- Joylar ----------
 api.get('/places', (req, res) => {
-  res.set('Cache-Control', 'no-store');
   const isAdmin = req.user?.role === 'admin';
+  // Faqat xarita nuqtalari (limit=0) foydalanuvchiga bog'liq emas — qisqa muddat keshlanadi
+  res.set('Cache-Control', req.query.pins === '1' && String(req.query.limit) === '0' && !isAdmin ? 'public, max-age=120' : 'no-store');
   res.json(search({ ...req.query, open: req.query.open === '1', featured: req.query.featured === '1',
     includeHidden: isAdmin && req.query.all === '1', source: isAdmin ? req.query.source : undefined, pins: req.query.pins === '1' }));
+});
+
+// Xaritadagi bitta nuqta uchun popup ma'lumoti
+api.get('/pin/:id', (req, res) => {
+  const p = findById(req.params.id);
+  if (!p || (p.hidden && req.user?.role !== 'admin')) return res.status(404).json({ message: 'Topilmadi' });
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json(brief(p, req.query.lang));
 });
 
 api.get('/suggest', (req, res) => {

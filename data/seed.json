@@ -50938,9 +50938,9 @@
   "category": "restaurant",
   "city": "toshkent",
   "name": {
-   "uz": "\"Troyka\"",
-   "ru": "\"Troyka\"",
-   "en": "\"Troyka\""
+   "uz": "Troyka",
+   "ru": "Troyka",
+   "en": "Troyka"
   },
   "aliases": "\"Troyka\"",
   "desc": {
@@ -96845,9 +96845,9 @@
   "category": "restaurant",
   "city": "buxoro",
   "name": {
-   "uz": "\"Yog'du\"",
-   "ru": "\"Yog'du\"",
-   "en": "\"Yog'du\""
+   "uz": "Yog'du",
+   "ru": "Yog'du",
+   "en": "Yog'du"
   },
   "aliases": "\"Yog'du\"",
   "desc": {
@@ -101308,9 +101308,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Эскулап Фарм\"",
-   "ru": "\"Эскулап Фарм\"",
-   "en": "\"Эскулап Фарм\""
+   "uz": "Эскулап Фарм",
+   "ru": "Эскулап Фарм",
+   "en": "Эскулап Фарм"
   },
   "aliases": "\"Эскулап Фарм\"",
   "desc": {
@@ -101476,9 +101476,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Сабо Азиз Нур\"",
-   "ru": "\"Сабо Азиз Нур\"",
-   "en": "\"Сабо Азиз Нур\""
+   "uz": "Сабо Азиз Нур",
+   "ru": "Сабо Азиз Нур",
+   "en": "Сабо Азиз Нур"
   },
   "aliases": "\"Сабо Азиз Нур\"",
   "desc": {
@@ -101510,9 +101510,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Кимё\"",
-   "ru": "\"Кимё\"",
-   "en": "\"Кимё\""
+   "uz": "Кимё",
+   "ru": "Кимё",
+   "en": "Кимё"
   },
   "aliases": "\"Кимё\"",
   "desc": {
@@ -104421,9 +104421,9 @@
   "category": "shop",
   "city": "toshkent",
   "name": {
-   "uz": "\"Dilorom\"",
-   "ru": "\"Dilorom\"",
-   "en": "\"Dilorom\""
+   "uz": "Dilorom",
+   "ru": "Dilorom",
+   "en": "Dilorom"
   },
   "aliases": "\"Dilorom\"",
   "desc": {
@@ -104797,9 +104797,9 @@
   "category": "shop",
   "city": "toshkent",
   "name": {
-   "uz": "\"Сладкий мир\"",
-   "ru": "\"Сладкий мир\"",
-   "en": "\"Сладкий мир\""
+   "uz": "Сладкий мир",
+   "ru": "Сладкий мир",
+   "en": "Сладкий мир"
   },
   "aliases": "\"Сладкий мир\"",
   "desc": {
@@ -105609,9 +105609,9 @@
   "category": "restaurant",
   "city": "chimyon",
   "name": {
-   "uz": "\"Золотая корона\"",
-   "ru": "\"Золотая корона\"",
-   "en": "\"Золотая корона\""
+   "uz": "Золотая корона",
+   "ru": "Золотая корона",
+   "en": "Золотая корона"
   },
   "aliases": "\"Золотая корона\"",
   "desc": {
@@ -111499,8 +111499,8 @@
   "city": "qoqon",
   "name": {
    "uz": "“Marvarid” Trade Center",
-   "ru": "\"Марварид\"",
-   "en": "\"Marvarid\""
+   "ru": "Марварид",
+   "en": "Marvarid"
   },
   "aliases": "“Marvarid” Trade Center",
   "desc": {
@@ -114728,9 +114728,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Саломат Шифо\"",
-   "ru": "\"Саломат Шифо\"",
-   "en": "\"Саломат Шифо\""
+   "uz": "Саломат Шифо",
+   "ru": "Саломат Шифо",
+   "en": "Саломат Шифо"
   },
   "aliases": "\"Саломат Шифо\"",
   "desc": {
@@ -114966,7 +114966,7 @@
   "city": "urganch",
   "name": {
    "uz": "Пальма",
-   "ru": "\"Palma\"",
+   "ru": "Palma",
    "en": "Palma"
   },
   "aliases": "Пальма",
@@ -115504,9 +115504,9 @@
   "category": "restaurant",
   "city": "toshkent",
   "name": {
-   "uz": "\"Янгиюль\"",
-   "ru": "\"Янгиюль\"",
-   "en": "\"Yangiyoʻl\""
+   "uz": "Янгиюль",
+   "ru": "Янгиюль",
+   "en": "Yangiyoʻl"
   },
   "aliases": "\"Янгиюль\"",
   "desc": {
@@ -115536,9 +115536,9 @@
   "category": "cafe",
   "city": "toshkent",
   "name": {
-   "uz": "\"Аида\"",
-   "ru": "\"Аида\"",
-   "en": "\"Aida\""
+   "uz": "Аида",
+   "ru": "Аида",
+   "en": "Aida"
   },
   "aliases": "\"Аида\"",
   "desc": {
@@ -115638,9 +115638,9 @@
   "category": "entertainment",
   "city": "urganch",
   "name": {
-   "uz": "\"KOLIZEY\"",
+   "uz": "KOLIZEY",
    "ru": "Колизей клуб",
-   "en": "\"KOLIZEY\""
+   "en": "KOLIZEY"
   },
   "aliases": "\"KOLIZEY\"",
   "desc": {
@@ -117228,9 +117228,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Кибриё Фарм\"",
-   "ru": "\"Кибриё Фарм\"",
-   "en": "\"Кибриё Фарм\""
+   "uz": "Кибриё Фарм",
+   "ru": "Кибриё Фарм",
+   "en": "Кибриё Фарм"
   },
   "aliases": "\"Кибриё Фарм\"",
   "desc": {
@@ -117296,9 +117296,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Нихол Гунча\"",
-   "ru": "\"Нихол Гунча\"",
-   "en": "\"Нихол Гунча\""
+   "uz": "Нихол Гунча",
+   "ru": "Нихол Гунча",
+   "en": "Нихол Гунча"
   },
   "aliases": "\"Нихол Гунча\" Nihol supermarket Nihol supermarket",
   "desc": {
@@ -117330,9 +117330,9 @@
   "category": "restaurant",
   "city": "urganch",
   "name": {
-   "uz": "\"Хоразм Балик Таомлари\"",
-   "ru": "\"Хоразм Балик Таомлари\"",
-   "en": "\"Хоразм Балик Таомлари\""
+   "uz": "Хоразм Балик Таомлари",
+   "ru": "Хоразм Балик Таомлари",
+   "en": "Хоразм Балик Таомлари"
   },
   "aliases": "\"Хоразм Балик Таомлари\" GOLD FISH akvarium baliq GOLD FISH akvarium baliq SAROY milliy taomlar SAROY milliy taomlar",
   "desc": {
@@ -117398,9 +117398,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Шифо Азамат\"",
-   "ru": "\"Шифо Азамат\"",
-   "en": "\"Шифо Азамат\""
+   "uz": "Шифо Азамат",
+   "ru": "Шифо Азамат",
+   "en": "Шифо Азамат"
   },
   "aliases": "\"Шифо Азамат\"",
   "desc": {
@@ -117673,9 +117673,9 @@
   "category": "shop",
   "city": "urganch",
   "name": {
-   "uz": "\"ZIYOD\"",
-   "ru": "\"ZIYOD\"",
-   "en": "\"ZIYOD\""
+   "uz": "ZIYOD",
+   "ru": "ZIYOD",
+   "en": "ZIYOD"
   },
   "aliases": "\"ZIYOD\"",
   "desc": {
@@ -117707,9 +117707,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Гиёх\"",
-   "ru": "\"Гиёх\"",
-   "en": "\"Гиёх\""
+   "uz": "Гиёх",
+   "ru": "Гиёх",
+   "en": "Гиёх"
   },
   "aliases": "\"Гиёх\"",
   "desc": {
@@ -117741,9 +117741,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Шахида Махмуджон Кизи\"",
-   "ru": "\"Шахида Махмуджон Кизи\"",
-   "en": "\"Шахида Махмуджон Кизи\""
+   "uz": "Шахида Махмуджон Кизи",
+   "ru": "Шахида Махмуджон Кизи",
+   "en": "Шахида Махмуджон Кизи"
   },
   "aliases": "\"Шахида Махмуджон Кизи\"",
   "desc": {
@@ -118453,9 +118453,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Зухра Юлдуз\"",
-   "ru": "\"Зухра Юлдуз\"",
-   "en": "\"Зухра Юлдуз\""
+   "uz": "Зухра Юлдуз",
+   "ru": "Зухра Юлдуз",
+   "en": "Зухра Юлдуз"
   },
   "aliases": "\"Зухра Юлдуз\"",
   "desc": {
@@ -118556,9 +118556,9 @@
   "category": "cafe",
   "city": "urganch",
   "name": {
-   "uz": "\"NiRa\"",
-   "ru": "\"NiRa\"",
-   "en": "\"NiRa\""
+   "uz": "NiRa",
+   "ru": "NiRa",
+   "en": "NiRa"
   },
   "aliases": "\"NiRa\"",
   "desc": {
@@ -118622,9 +118622,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Иброхим Матчон\"",
-   "ru": "\"Иброхим Матчон\"",
-   "en": "\"Иброхим Матчон\""
+   "uz": "Иброхим Матчон",
+   "ru": "Иброхим Матчон",
+   "en": "Иброхим Матчон"
   },
   "aliases": "\"Иброхим Матчон\"",
   "desc": {
@@ -118656,9 +118656,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Бодилшах Фарм\"",
-   "ru": "\"Бодилшах Фарм\"",
-   "en": "\"Бодилшах Фарм\""
+   "uz": "Бодилшах Фарм",
+   "ru": "Бодилшах Фарм",
+   "en": "Бодилшах Фарм"
   },
   "aliases": "\"Бодилшах Фарм\"",
   "desc": {
@@ -118724,9 +118724,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Фируза Фарм\"",
-   "ru": "\"Фируза Фарм\"",
-   "en": "\"Фируза Фарм\""
+   "uz": "Фируза Фарм",
+   "ru": "Фируза Фарм",
+   "en": "Фируза Фарм"
   },
   "aliases": "\"Фируза Фарм\"",
   "desc": {
@@ -118758,9 +118758,9 @@
   "category": "restaurant",
   "city": "urganch",
   "name": {
-   "uz": "\"Chicken Star\"",
-   "ru": "\"Chicken Star\"",
-   "en": "\"Chicken Star\""
+   "uz": "Chicken Star",
+   "ru": "Chicken Star",
+   "en": "Chicken Star"
   },
   "aliases": "\"Chicken Star\"",
   "desc": {
@@ -120255,9 +120255,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Marjona Farm\"",
-   "ru": "\"Marjona Farm\"",
-   "en": "\"Marjona Farm\""
+   "uz": "Marjona Farm",
+   "ru": "Marjona Farm",
+   "en": "Marjona Farm"
   },
   "aliases": "\"Marjona Farm\"",
   "desc": {
@@ -121719,9 +121719,9 @@
   "category": "transport",
   "city": "margilon",
   "name": {
-   "uz": "\"Aylanma\" \"Fargʻona\"",
+   "uz": "Aylanma\" \"Fargʻona",
    "ru": "Ферганская",
-   "en": "\"Aylanma\" \"Fargʻona\""
+   "en": "Aylanma\" \"Fargʻona"
   },
   "aliases": "\"Aylanma\" \"Fargʻona\"",
   "desc": {
@@ -121821,9 +121821,9 @@
   "category": "services",
   "city": "urganch",
   "name": {
-   "uz": "\"Ургенч Амирбек Люкс\"",
-   "ru": "\"Ургенч Амирбек Люкс\"",
-   "en": "\"Ургенч Амирбек Люкс\""
+   "uz": "Ургенч Амирбек Люкс",
+   "ru": "Ургенч Амирбек Люкс",
+   "en": "Ургенч Амирбек Люкс"
   },
   "aliases": "\"Ургенч Амирбек Люкс\" Giotto Urgench Giotto Urgench",
   "desc": {
@@ -133109,9 +133109,9 @@
   "category": "cafe",
   "city": "angren",
   "name": {
-   "uz": "\"Голубая устрица\"",
-   "ru": "\"Голубая устрица\"",
-   "en": "\"Голубая устрица\""
+   "uz": "Голубая устрица",
+   "ru": "Голубая устрица",
+   "en": "Голубая устрица"
   },
   "aliases": "\"Голубая устрица\"",
   "desc": {
@@ -136970,9 +136970,9 @@
   "category": "cafe",
   "city": "toshkent",
   "name": {
-   "uz": "\"Ореол\"",
-   "ru": "\"Ореол\"",
-   "en": "\"Oreol\""
+   "uz": "Ореол",
+   "ru": "Ореол",
+   "en": "Oreol"
   },
   "aliases": "\"Ореол\"",
   "desc": {
@@ -159882,9 +159882,9 @@
   "category": "restaurant",
   "city": "andijon",
   "name": {
-   "uz": "«OAZIS»",
-   "ru": "«OAZIS»",
-   "en": "«OAZIS»"
+   "uz": "OAZIS",
+   "ru": "OAZIS",
+   "en": "OAZIS"
   },
   "aliases": "«OAZIS»",
   "desc": {
@@ -160255,9 +160255,9 @@
   "category": "cafe",
   "city": "angren",
   "name": {
-   "uz": "\"у Обида\"",
-   "ru": "\"у Обида\"",
-   "en": "\"у Обида\""
+   "uz": "у Обида",
+   "ru": "у Обида",
+   "en": "у Обида"
   },
   "aliases": "\"у Обида\"",
   "desc": {
@@ -180024,9 +180024,9 @@
   "category": "restaurant",
   "city": "urganch",
   "name": {
-   "uz": "\"Беляши\"",
-   "ru": "\"Беляши\"",
-   "en": "\"Беляши\""
+   "uz": "Беляши",
+   "ru": "Беляши",
+   "en": "Беляши"
   },
   "aliases": "\"Беляши\"",
   "desc": {
@@ -192160,7 +192160,7 @@
   "name": {
    "uz": "АКБ \"ТРАСТБАНК\"",
    "ru": "Мини–банк «Коканд»",
-   "en": "\"TRUSTBANK\""
+   "en": "TRUSTBANK"
   },
   "aliases": "АКБ \"ТРАСТБАНК\"",
   "desc": {
@@ -200425,9 +200425,9 @@
   "category": "cafe",
   "city": "andijon",
   "name": {
-   "uz": "\"Шукрона\"",
-   "ru": "\"Шукрона\"",
-   "en": "\"Shukrona\""
+   "uz": "Шукрона",
+   "ru": "Шукрона",
+   "en": "Shukrona"
   },
   "aliases": "\"Шукрона\" Shukurona",
   "desc": {
@@ -204115,9 +204115,9 @@
   "category": "hotel",
   "city": "chimyon",
   "name": {
-   "uz": "“Лидер (бывш. Машъал)”",
-   "ru": "“Лидер (бывш. Машъал)”",
-   "en": "“Лидер (бывш. Машъал)”"
+   "uz": "Лидер (бывш. Машъал)",
+   "ru": "Лидер (бывш. Машъал)",
+   "en": "Лидер (бывш. Машъал)"
   },
   "aliases": "“Лидер (бывш. Машъал)” \"Lider\" детский оздоровительный лагерь \"Лидер\" детский оздоровительный лагерь",
   "desc": {
@@ -205565,7 +205565,7 @@
   "name": {
    "uz": "\"Хотамбек\" Чайхана",
    "ru": "\"Хотамбек\" Чайхана",
-   "en": "\"Xotambek\""
+   "en": "Xotambek"
   },
   "aliases": "\"Хотамбек\" Чайхана",
   "desc": {
@@ -226700,8 +226700,8 @@
   "category": "restaurant",
   "city": "urganch",
   "name": {
-   "uz": "\"Олимп\"",
-   "ru": "\"Олимп\"",
+   "uz": "Олимп",
+   "ru": "Олимп",
    "en": "Olimp IJOD UZ YOUTUBE KANALIGA OBUNA BO'LING"
   },
   "aliases": "\"Олимп\" OLIMP kafe OLIMP kafe",
@@ -239212,8 +239212,8 @@
   "category": "cafe",
   "city": "toshkent",
   "name": {
-   "uz": "«Ника»",
-   "ru": "«Ника»",
+   "uz": "Ника",
+   "ru": "Ника",
    "en": "Nika"
   },
   "aliases": "«Ника»",
@@ -247970,9 +247970,9 @@
   "category": "restaurant",
   "city": "toshkent",
   "name": {
-   "uz": "«Loook»",
-   "ru": "«Loook»",
-   "en": "«Loook»"
+   "uz": "Loook",
+   "ru": "Loook",
+   "en": "Loook"
   },
   "aliases": "«Loook»",
   "desc": {
@@ -257958,7 +257958,7 @@
   "name": {
    "uz": "Dorixona",
    "ru": "Dorixona",
-   "en": "\"Oaziz Tabobat\""
+   "en": "Oaziz Tabobat"
   },
   "aliases": "Dorixona",
   "desc": {
@@ -272459,8 +272459,8 @@
   "category": "services",
   "city": "toshkent",
   "name": {
-   "uz": "\"Фармакон\"",
-   "ru": "\"Фармакон\"",
+   "uz": "Фармакон",
+   "ru": "Фармакон",
    "en": "Farmakon"
   },
   "aliases": "\"Фармакон\"",
@@ -274884,9 +274884,9 @@
   "category": "cafe",
   "city": "nukus",
   "name": {
-   "uz": "\"XODJEYLI PIZZERIA\"",
+   "uz": "XODJEYLI PIZZERIA",
    "ru": "Ходжейли Пиццерия",
-   "en": "\"XODJEYLI PIZZERIA\""
+   "en": "XODJEYLI PIZZERIA"
   },
   "aliases": "\"XODJEYLI PIZZERIA\"",
   "desc": {
@@ -283265,9 +283265,9 @@
   "category": "heritage",
   "city": "margilon",
   "name": {
-   "uz": "\"ВОВ\"",
+   "uz": "ВОВ",
    "ru": "Памятник \"ВОВ\"",
-   "en": "\"ВОВ\""
+   "en": "ВОВ"
   },
   "aliases": "\"ВОВ\"",
   "desc": {
@@ -291134,8 +291134,8 @@
   "city": "andijon",
   "name": {
    "uz": "100 ЛЕТ",
-   "ru": "\"100 ЛЕТ\"",
-   "en": "\"100 YEARS\""
+   "ru": "100 ЛЕТ",
+   "en": "100 YEARS"
   },
   "aliases": "100 ЛЕТ",
   "desc": {
@@ -322036,9 +322036,9 @@
   "category": "services",
   "city": "fargona",
   "name": {
-   "uz": "«Инновацион-медикал сервис»",
-   "ru": "«Инновацион-медикал сервис»",
-   "en": "“Innovation-medical sevice”"
+   "uz": "Инновацион-медикал сервис",
+   "ru": "Инновацион-медикал сервис",
+   "en": "Innovation-medical sevice"
   },
   "aliases": "«Инновацион-медикал сервис»",
   "desc": {
@@ -335046,9 +335046,9 @@
   "category": "cafe",
   "city": "nurota",
   "name": {
-   "uz": "\"Хан\"",
-   "ru": "\"Хан\"",
-   "en": "\"Хан\""
+   "uz": "Хан",
+   "ru": "Хан",
+   "en": "Хан"
   },
   "aliases": "\"Хан\"",
   "desc": {
@@ -438713,9 +438713,9 @@
   "category": "restaurant",
   "city": "samarqand",
   "name": {
-   "uz": "\"Фастфуд и Мороженое\"",
-   "ru": "\"Фастфуд и Мороженое\"",
-   "en": "\"Fast food and ice cream to go\""
+   "uz": "Фастфуд и Мороженое",
+   "ru": "Фастфуд и Мороженое",
+   "en": "Fast food and ice cream to go"
   },
   "aliases": "\"Фастфуд и Мороженое\" \"Кофе и Мороженое собой\" \"Кофе и Мороженое собой\" \"Coffee and Ice Cream to go\" \"Мороженое и Кофе\" \"Мороженое и Кофе\" Регистон Ice Cream Регистон Ice Cream Registon Ice Cream",
   "desc": {
@@ -463267,7 +463267,7 @@
   "city": "navoiy",
   "name": {
    "uz": "Crystal",
-   "ru": "\"Кристал\"",
+   "ru": "Кристал",
    "en": "Crystal"
   },
   "aliases": "Crystal",
@@ -495834,9 +495834,9 @@
   "category": "entertainment",
   "city": "urganch",
   "name": {
-   "uz": "\"Олимпия\"",
-   "ru": "\"Олимпия\"",
-   "en": "\"Олимпия\""
+   "uz": "Олимпия",
+   "ru": "Олимпия",
+   "en": "Олимпия"
   },
   "aliases": "\"Олимпия\"",
   "desc": {
@@ -514411,9 +514411,9 @@
   "category": "cafe",
   "city": "andijon",
   "name": {
-   "uz": "\"Охун ота монтихонаси\"",
-   "ru": "\"Охун ота монтихонаси\"",
-   "en": "\"Охун ота монтихонаси\""
+   "uz": "Охун ота монтихонаси",
+   "ru": "Охун ота монтихонаси",
+   "en": "Охун ота монтихонаси"
   },
   "aliases": "\"Охун ота монтихонаси\"",
   "desc": {
@@ -529393,7 +529393,7 @@
   "city": "urganch",
   "name": {
    "uz": "Xochu steyk",
-   "ru": "\"Хочу Стейк\"",
+   "ru": "Хочу Стейк",
    "en": "Xochu steyk"
   },
   "aliases": "Xochu steyk",

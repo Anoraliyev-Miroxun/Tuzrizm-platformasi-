@@ -5,7 +5,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, qs } from '../api.js';
-import { pick, useI18n } from '../i18n.js';
+import { locale, pick, useI18n } from '../i18n.js';
 import MapView from '../MapView.jsx';
 import { CatBadge, useFormat } from '../ui.jsx';
 
@@ -158,7 +158,7 @@ export default function RoutePage() {
 
   const remainM = prog ? prog.left : route?.distance;
   const remainS = route && remainM != null ? (route.duration * remainM) / Math.max(route.distance, 1) : null;
-  const eta = remainS != null ? new Date(Date.now() + remainS * 1000).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'ru-RU', { hour: '2-digit', minute: '2-digit' }) : null;
+  const eta = remainS != null ? new Date(Date.now() + remainS * 1000).toLocaleTimeString(locale(lang), { hour: '2-digit', minute: '2-digit' }) : null;
   const gUrl = dest && `https://www.google.com/maps/dir/?api=1${pos ? `&origin=${pos[0]},${pos[1]}` : ''}&destination=${dest[0]},${dest[1]}&travelmode=${mode === 'car' ? 'driving' : 'walking'}`;
   const yUrl = dest && `https://yandex.uz/maps/?rtext=${pos ? `${pos[0]},${pos[1]}` : ''}~${dest[0]},${dest[1]}&rtt=${mode === 'car' ? 'auto' : 'pd'}`;
 
